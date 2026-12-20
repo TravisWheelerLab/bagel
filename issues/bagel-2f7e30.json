@@ -21,11 +21,20 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.776916153Z",
-  "updated_at": "2026-12-20T12:15:18.776916153Z",
+  "updated_at": "2026-12-20T15:27:15.807174252Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "4b19fb79",
+      "at": "2026-12-20T15:27:15.807172476Z",
+      "author": "Travis/b59b6023",
+      "text": "First full-size pass on `transmark01` (28,431 positives, 1500 families, 1.03 Gb), 2026-12-20, 32 threads requested. Three runs overlapped in time, so run times are approximate and need a clean serial pass before they go in the paper. Tables: `bench/full/run2/results/results.tsv` and `bench/full/run3/results/results.tsv`.\n\n| tool | found at 1 FP/query | found at 10 FP/query | MER | search wall | search peak RSS |\n|---|---|---|---|---|---|\n| bath (BATH 2.0.0-rc9) | 80.2% | 83.0% | 6496 | 299 s | 1.0 GB |\n| bath-fs | 80.0% | 83.0% | 6547 | 343 s | 1.4 GB |\n| tblastn 2.17.0 | 70.5% | 74.1% | 9355 | 4830 s | 3.2 GB |\n| last 1655, untrained, -m100 | 59.6% | 59.6% | 11522 | 884 s | 3.7 GB |\n| diamond-blastx 2.2.9, --max-hsps 0 | 58.9% | 58.9% | 11755 | 399 s | 7.6 GB |\n| hmmsearch on pyrodigal genes | 46.8% | 47.7% | 15689 | 632 s, plus 268 s and 15.1 GB for pyrodigal | 0.5 GB |\n\nLAST and DIAMOND stop at 35 and 83 false positives in total, so their curves end before 0.1 false positives per query.\n\nStill running in `bench/full/run1`: hmmsearch on `esl-translate` ORFs (over two hours, about 6 cores), then nhmmer. MMseqs2 search finished in 102 s there but is not scored until the run ends.\n\nWorkflow problem seen here: the CPU cap that keeps timed stages from overlapping also holds the one-core normalize and score steps until every search in the run is done.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
