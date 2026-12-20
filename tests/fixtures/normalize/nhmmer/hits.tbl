@@ -1,0 +1,7 @@
+# target name        accession  query name           accession  hmmfrom hmm to alifrom  ali to envfrom  env to  sq len strand   E-value  score  bias  description of target
+#------------------- ---------- -------------------- ---------- ------- ------- ------- ------- ------- ------- ------- ------ --------- ------ ----- ---------------------
+#
+transmark1           -          TRAIN.DUF2318        -                3     301  250386  250675  250384  250689  311850    +     4.4e-20   68.8  10.9  -
+transmark1           -          TRAIN.DUF2318        -                8     287  203266  202993  203273  202970  311850    -     5.5e-11   38.9  40.9  -
+transmark1           -          TRAIN.YgbB           -               50     424  300242  299871  300248  299856  311850    -     5.6e-23   77.5   0.5  -
+transmark1           -          TRAIN.DUF2318        -                6     261  203553  203798  203548  203819  311850    +     3.2e-13   46.3   6.5  -

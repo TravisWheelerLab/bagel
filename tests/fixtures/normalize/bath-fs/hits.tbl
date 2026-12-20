@@ -1,0 +1,7 @@
+# hit ID  target name         accession  query name           accession   hmm len  hmm from    hmm to   seq len  ali from    ali to    E-value  score  bias   PID  shifts  stops  description of target
+#------- ------------------- ---------- -------------------- ---------- --------- --------- --------- --------- --------- ---------  --------- ------ ----- ----- ------- ------ ---------------------
+#
+       1 transmark1           -          TRAIN.DUF2318        PF10080.4       105         2       102     311850    203270    202974   8.6e-28   93.1   0.9 37.62       0      0 -
+       2 transmark1           -          TRAIN.DUF2318        PF10080.4       105         1       103     311850    250384    250683   1.3e-25   86.1   0.3 38.83       0      0 -
+       4 transmark1           -          TRAIN.YgbB           PF02542.11      157         1       156     311850     70839     70381   5.4e-42  139.7   0.3 39.74       0      0 -
+       3 transmark1           -          TRAIN.DUF2318        PF10080.4       105         1       105     311850    203548    203850     2e-21   72.7   0.0 33.33       0      0 -
