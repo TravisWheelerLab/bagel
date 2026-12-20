@@ -1,0 +1,205 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["matplotlib"]
+# ///
+"""Plot false positives per query against fraction of positives found.
+
+Input files are tab-separated with the header
+tool, fp_per_query, n_fp, n_tp, frac_found. Writes PREFIX.pdf and PREFIX.png.
+"""
+import argparse
+import csv
+import math
+import sys
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+# Okabe-Ito colours, chosen to be separable under common colour vision
+# deficiencies. Each known tool keeps the same colour and line style
+# whatever other tools are in the plot. Unknown tools take the next free slot.
+OI = {
+    "vermillion": "#D55E00", "blue": "#0072B2", "green": "#009E73",
+    "purple": "#CC79A7", "orange": "#E69F00", "sky": "#56B4E9",
+    "black": "#000000", "grey": "#7F7F7F", "olive": "#8A7A00",
+    "brown": "#6B3E26",
+}
+SLOTS = [  # (colour, line style, marker)
+    (OI["vermillion"], "-", "o"), (OI["blue"], "--", "s"),
+    (OI["green"], "-.", "^"), (OI["purple"], ":", "D"),
+    (OI["orange"], "-", "v"), (OI["sky"], "--", "P"),
+    (OI["black"], "-.", "X"), (OI["grey"], ":", "*"),
+    (OI["olive"], "-", "h"), (OI["brown"], "--", "<"),
+]
+KNOWN = ["bath", "bath-fs", "diamond-blastx", "hmmsearch-pyrodigal",
+         "tblastn", "last", "mmseqs-profile", "nhmmer", "hmmsearch-orfs"]
+
+BINS_PER_DECADE = 300  # thinning resolution in log10 x
+
+
+def read_curves(paths):
+    """Return {tool: [(x, y), ...]} with rows in file order."""
+    curves = {}
+    for path in paths:
+        with open(path, newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                curves.setdefault(row["tool"], []).append(
+                    (float(row["fp_per_query"]), float(row["frac_found"])))
+    return curves
+
+
+def thin(points):
+    """Keep the last point in each log-x bin; always keep the first and last.
+
+    A step line that rises after each point is exact at bin resolution when
+    the last point of each bin is kept, and this bounds the vertex count.
+    """
+    out, last_bin = [], None
+    for x, y in points:
+        b = math.floor(math.log10(x) * BINS_PER_DECADE)
+        if b == last_bin:
+            out[-1] = (x, y)
+        else:
+            out.append((x, y))
+            last_bin = b
+    if out[0] != points[0]:
+        out.insert(0, points[0])
+    return out
+
+
+def value_at(points, x0):
+    """frac_found of the last point with x <= x0, or None if none."""
+    v = None
+    for x, y in points:
+        if x > x0:
+            break
+        v = y
+    return v
+
+
+def prepare(points, xmin, xmax):
+    """Clip a curve to [xmin, xmax]; return (xs, ys, truncated).
+
+    The curve is drawn as a post step: the value at a point holds until the
+    next point. If the first false positive lies right of xmin, a flat line
+    from xmin to that point at its frac_found is drawn, because nothing
+    below one false positive in total can be shown. A curve that ends before
+    xmax is not extended and is flagged as truncated.
+    """
+    ended_at = points[-1][0]
+    before = value_at(points, xmin)
+    inside = [p for p in points if xmin <= p[0] <= xmax]
+    inside = thin(inside) if inside else []
+    start = before if before is not None else (
+        inside[0][1] if inside else points[0][1])
+    xs = [xmin] + [p[0] for p in inside]
+    ys = [start] + [p[1] for p in inside]
+    truncated = ended_at < xmax
+    if not truncated and xs[-1] < xmax:
+        xs.append(xmax)
+        ys.append(ys[-1])
+    return xs, ys, truncated
+
+
+def read_labels(path):
+    labels = []
+    with open(path, newline="") as fh:
+        for row in csv.reader(fh, delimiter="\t"):
+            if len(row) >= 2 and row[0] != "tool":
+                labels.append((row[0], row[1]))
+    return labels
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--curves", nargs="+", required=True)
+    ap.add_argument("--out", required=True, help="output prefix")
+    ap.add_argument("--xmin", type=float, default=0.001)
+    ap.add_argument("--xmax", type=float, default=10)
+    ap.add_argument("--labels", help="TSV: tool<TAB>display label, in legend order")
+    ap.add_argument("--title")
+    ap.add_argument("--width-in", type=float, default=5.0)
+    ap.add_argument("--height-in", type=float, default=3.6)
+    a = ap.parse_args()
+
+    curves = read_curves(a.curves)
+    if not curves:
+        sys.exit("no curve rows found")
+
+    # Legend order: labels file if given, else best frac_found at x = 1 first.
+    if a.labels:
+        lab = read_labels(a.labels)
+        names = {t: l for t, l in lab}
+        order = [t for t, _ in lab if t in curves]
+        order += sorted(t for t in curves if t not in names)
+    else:
+        def at1(t):
+            v = value_at(curves[t], 1.0)
+            return -1 if v is None else v
+        order = sorted(curves, key=lambda t: -at1(t))
+        names = {}
+
+    # Stable style per tool: known tools by fixed slot, others fill the rest.
+    style, used = {}, set()
+    for t in order:
+        if t in KNOWN and KNOWN.index(t) < len(SLOTS):
+            style[t] = KNOWN.index(t)
+            used.add(style[t])
+    free = (i for i in range(len(SLOTS)) if i not in used)
+    for t in order:
+        if t not in style:
+            style[t] = next(free, len(style) % len(SLOTS))
+
+    plt.rcParams.update({"font.family": "sans-serif", "font.size": 8,
+                         "axes.linewidth": 0.6})
+    fig, ax = plt.subplots(figsize=(a.width_in, a.height_in))
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("white")
+
+    for t in order:
+        colour, ls, mk = SLOTS[style[t]]
+        xs, ys, trunc = prepare(curves[t], a.xmin, a.xmax)
+        line, = ax.step(xs, ys, where="post", color=colour, linestyle=ls,
+                        linewidth=1.4, label=names.get(t, t), zorder=3)
+        if trunc:
+            # Marker at the last point shows the tool ran out of hits.
+            ax.plot([xs[-1]], [ys[-1]], marker=mk, color=colour,
+                    markersize=5, markeredgecolor="white",
+                    markeredgewidth=0.6, linestyle="none", zorder=4)
+
+    ax.set_xscale("log")
+    ax.set_xlim(a.xmin, a.xmax)
+    # Tight y range rounded to 0.1 so the curves fill the panel. The axis
+    # does not start at zero,.
+    allys = [y for t in order for y in prepare(curves[t], a.xmin, a.xmax)[1]]
+    lo = max(0.0, math.floor((min(allys) - 0.02) * 10) / 10)
+    hi = min(1.0, math.ceil((max(allys) + 0.02) * 10) / 10)
+    ax.set_ylim(lo, hi)
+    ax.set_xlabel("False positives per query")
+    ax.set_ylabel("Fraction of positives found")
+    ax.grid(True, which="major", color="#DDDDDD", linewidth=0.5, zorder=0)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(width=0.6, length=3)
+    if a.title:
+        ax.set_title(a.title, fontsize=9)
+
+    handles, labs = ax.get_legend_handles_labels()
+    # Legend sits below the axes so it never covers a curve. Entries fill
+    # column by column in three columns, so reading order is down then across.
+    ncol = 3 if len(labs) > 4 else 2
+    leg = ax.legend(handles, labs, loc="upper center",
+                    bbox_to_anchor=(0.5, -0.2), ncol=ncol, frameon=False,
+                    fontsize=7.5, handlelength=2.8, columnspacing=1.5,
+                    title="Marker at the end of a curve: tool ran out of hits",
+                    title_fontsize=7)
+    fig.tight_layout()
+    fig.savefig(a.out + ".pdf", bbox_inches="tight")
+    fig.savefig(a.out + ".png", dpi=300, bbox_inches="tight")
+
+
+if __name__ == "__main__":
+    main()
