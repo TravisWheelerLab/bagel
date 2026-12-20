@@ -15,11 +15,20 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:14:44.760252072Z",
-  "updated_at": "2026-12-20T12:14:44.760252072Z",
+  "updated_at": "2026-12-20T21:32:26.496803239Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "6246f2ce",
+      "at": "2026-12-20T21:32:26.496802309Z",
+      "author": "Travis/b59b6023",
+      "text": "Travis, 2026-12-20: the paper reports BATH 2.0 (wrappers use 2.0.0-rc9). Tyr codon fix is TravisWheelerLab/BATH-paper pull request 1 (commit 1603c12 on fix-tyr-codon). BAGEL commits 9c0cf93, c5a7dcb, f6bfac4 are on dsl2-harness, not pushed.",
+      "commit": "f6bfac4",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
