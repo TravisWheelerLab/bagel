@@ -21,7 +21,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.776916153Z",
-  "updated_at": "2026-12-20T18:22:11.593694946Z",
+  "updated_at": "2026-12-20T19:53:57.639444424Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -47,6 +47,14 @@
       "at": "2026-12-20T18:22:11.593693925Z",
       "author": "Travis/b59b6023",
       "text": "Full-size rerun of LAST and DIAMOND with the corrected E-value limits (bench/full/run4; run3 and the DIAMOND row of run2 are superseded). LAST: 66.0% at 1 FP/query, 68.8% at 10, MER 10,610, 373,209 false positives, search 891 s, 3.7 GB. DIAMOND: 58.9% at 1 and at 10, MER 11,755, 168 false positives, 396 s, 7.6 GB; unchanged by the looser limit.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "b11b88c9",
+      "at": "2026-12-20T19:53:57.639443185Z",
+      "author": "Travis/b59b6023",
+      "text": "hmmsearch on esl-translate ORFs, transmark01, scored by hand from the run1 work directory: 78.0% at 1 FP/query, 81.0% at 10, MER 7,112 (6,724 FN + 388 FP), search 6 h 2 min wall at --cpu 32 (85,417 s user + 37,533 s system CPU, about 5.7 cores busy), 0.7 GB peak. 33.7 M ORFs.",
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     }
