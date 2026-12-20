@@ -14,8 +14,6 @@ was started at the PSSS codeathon in September 2021.
   Nextflow 25.10.4.
 - Python 3 for the scorer, which uses only the standard library. It has been
   run with Python 3.12.
-- GNU time at `/usr/bin/time`. The workflow uses it to measure each prepare
-  and search stage.
 - Every tool you ask for, on your `PATH`. The wrappers have been run with
   HMMER 3.4 and its Easel miniapps, BATH 2.0.0-rc9, BLAST+ 2.17.0, MMseqs2,
   DIAMOND 2.2.9, LAST 1655 and pyrodigal 3.7.1.
@@ -74,15 +72,18 @@ sequence and adds decoy open reading frames made from shuffled proteins.
 - `mean_frac_found_before_first_fp_per_family`: for each family, the fraction
   of its planted sequences found before its first false positive, averaged
   over families.
-- `version`, and wall time, CPU time and peak memory for the prepare and
-  search stages. Peak memory is that of the largest single process. The two
-  hmmsearch wrappers run several hmmsearch jobs at once, so for them the
-  figure is lower than the total in use.
+- `version`, and for the prepare and search stages: `_wall_s`, `_cpu_s`,
+  `_peak_mem_gb` and `_peak_single_process_gb`. `bin/bagel-time` measures
+  them. It adds up the memory of every process in the stage once a second,
+  counting memory shared between processes once, and `_peak_mem_gb` is the
+  largest total it saw. Some wrappers run several search jobs side by side,
+  and for those the total is larger than the largest single process.
 
 The output directory also holds:
 
 - `curves.tsv`: for each tool, one row per false positive, with the fraction
-  of planted sequences found up to that point.
+  of planted sequences found up to that point, and a last row for the end of
+  the tool's hit list.
 - `hits/<tool>.hits.tsv`: the hits each wrapper reported.
 - `scores/<tool>.annotated.tsv`: every kept hit with the scorer's call.
 - `trace.tsv`: the Nextflow trace.
@@ -100,13 +101,16 @@ BATH-paper:
    comes first.
 2. Drop a hit if it overlaps a better hit for the same family, on the same
    target and strand, by more than half the length of the shorter of the two.
-3. A hit is a true positive if it overlaps a planted sequence of its own
-   family, on the same strand, by more than half the length of the shorter of
-   the two. Only the best hit to each planted sequence counts.
-4. A hit is a false positive if it overlaps no planted sequence. Hits to decoys
+3. A hit matches a planted sequence if the two overlap by more than half the
+   length of the shorter of the two. If it matches several, the one with the
+   largest overlap is used.
+4. A hit is a true positive if the planted sequence it matches belongs to its
+   own family and lies on the same strand. Only the best hit to each planted
+   sequence counts.
+5. A hit is a false positive if it matches no planted sequence. Hits to decoys
    and to background sequence are false positives.
-5. Other hits are ignored: hits to a planted sequence of another family, hits
-   on the strand opposite a planted sequence, and further hits to a planted
+6. Other hits are ignored: hits that match a planted sequence of another
+   family or one on the opposite strand, and further hits to a planted
    sequence that is already found.
 
 ## Adding a tool
@@ -159,5 +163,4 @@ HMMER is not installed.
 
 The Python runner and the DSL1 workflow from the codeathon version were
 removed in December 2026. They remain in the git history; `0e59e77` is the
-last commit before the rewrite began. The pages under `docs/` describe that
-earlier design and have not been updated.
+last commit before the rewrite began.

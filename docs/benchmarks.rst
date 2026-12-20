@@ -1,73 +1,57 @@
-.. _benchmarks:
-
 Benchmarks
 ==========
 
-BAGEL can be useful to anyone developing a benchmark, or who would like to
-evaluate search tools against a particular extant benchmark. The componenets and
-APIs required to make a benchmark work with BAGEL are described below. There are
-also a number of :ref:`benchmarks <bundled-benchmarks>` bundled with BAGEL.
+Benchmark files
+---------------
 
-Every benchmark consists of two components:
+A benchmark is five files that share a path prefix. ``--benchmark
+tests/fixtures/micro/micro`` selects ``micro.AA.msa``, ``micro.DNA.msa``,
+``micro.fa``, ``micro.pos`` and ``micro.tbl`` in that directory. The workflow
+stops with an error if one of them is missing.
 
-1. A metadata document
-2. A Docker container image
+.. list-table::
+   :header-rows: 1
+   :widths: 20 60
 
-Each of these is described in detail below.
+   * - File
+     - Contents
+   * - ``<prefix>.AA.msa``
+     - Stockholm file with one protein alignment per query family. Each
+       alignment is named ``TRAIN.<family>`` in its ``#=GF ID`` line, and its
+       sequences are named ``TRAIN.<family>.<n>``.
+   * - ``<prefix>.DNA.msa``
+     - the same alignments as DNA, in the same format
+   * - ``<prefix>.fa``
+     - the target DNA, in FASTA format
+   * - ``<prefix>.pos``
+     - one line per planted sequence: ``<family>/<n> <target> <source> <start>
+       <end>``. The scorer does not use ``<source>``. Coordinates are 1-based, and a start greater than the end
+       means the reverse strand.
+   * - ``<prefix>.tbl``
+     - one line per query family. The scorer counts the lines to get the
+       number of queries.
 
-Metadata
---------
+Positives, decoys and background
+--------------------------------
 
-The metadata document describes where to find the data associated with the
-benchmark and the Docker container necessary to process the output of tools run
-against the benchmark. It also declares compatibility with a particular
-benchmark family (see above).
+Each protein family is split into a training set and a test set. The
+``TRAIN`` alignments are the queries. The test sequences are the positives:
+they are planted as DNA in the target, at the places listed in the ``.pos``
+file. The rest of the target is simulated background sequence. The generator
+also adds decoy open reading frames made from shuffled proteins.
 
-An example is shown below, and each field is explained afterward.
+The scorer reads only the ``.pos`` and ``.tbl`` files, so it cannot tell
+decoys from background. A hit that overlaps no positive is a
+false positive, so hits to decoys and to background are scored the same way.
+:doc:`scoring` gives the rules.
 
-.. literalinclude:: ../metadata/benchmarks/60pid.json
-   :language: json
+Generating a benchmark
+----------------------
 
-**name**
-    The name of this particular benchmark. This should be descriptive and
-    emphasize what makes this particular benchmark unique within its family.
-
-**version**
-    The benchmark version is used when reporting results so that it is possible
-    to determine whether two sets of results are comparable.
-
-**family**
-    The benchmark family that the benchmark complies with, see above for more
-    information on benchmark families.
-
-**family_version**
-    The version of the family implemented by this benchmark.
-
-**image**
-    A reference to the Docker image that implements the benchmark family API
-    and provides any stages declared for this particular benchmark. By default,
-    the image is assumed to exist in `Docker Hub <https://dockerhub.com>`_, but
-    if a full path is provided, any public container registry is fine.
-
-**data**
-    Where to find the data associated with the benchmark. This object must
-    implement the API described by the benchmark family. The URLs provided here
-    must be publicly accessible.
-
-**stages**
-    Post-processing stages that will run after the tool has finished in order to
-    process the results into a useful report. These can be arbitrary, but they
-    must be declared in the benchmark metadata. Each stage must be implemented
-    as an executable command on the user's ``PATH`` within the benchmark
-    container. See :ref:`stages` for more information.
-
-.. NOTE::
-   The files passed to the first stage of a benchmark container will be in the
-   format documented by the benchmark family for the ``tool_result``.
-
-Docker Image
-------------
-
-The benchmark container provides facilities for collecting the results from a
-tool container and producing any relevant analysis, figures, and reports the
-benchmark developer wishes to provide to benchmark users.
+``transmark-create`` in https://github.com/TravisWheelerLab/BATH-paper writes
+the five files, along with others the workflow does not read (``.loc``,
+``.pfa`` and ``.ppos`` are the ones the micro benchmark leaves out). The file
+``tests/fixtures/micro/README.md`` in the BAGEL repository gives the command
+that made the micro benchmark: 5 families, 25 positives (10 on the reverse
+strand), and one target sequence of 311850 bp. It lists the seed files and
+inputs the command needs.
