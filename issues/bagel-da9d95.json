@@ -1,0 +1,33 @@
+{
+  "id": "bagel-da9d95",
+  "title": "End-to-end test on a tiny benchmark, and update CI",
+  "body": "CI runs lint and two doctests on Python 3.9 and never starts Nextflow. Add a small generated benchmark as a fixture, run two tools through the workflow in CI, and move the project from Pipenv to uv.",
+  "type": "chore",
+  "status": "open",
+  "priority": 3,
+  "labels": [
+    "harness"
+  ],
+  "parent": "bagel-080beb",
+  "blocked_by": [
+    "bagel-e852e5",
+    "bagel-25fc06"
+  ],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-12-20T12:15:18.873816489Z",
+  "updated_at": "2026-12-20T12:15:18.873816489Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "0e59e77",
+      "branch": "main"
+    },
+    "closed": null
+  }
+}
