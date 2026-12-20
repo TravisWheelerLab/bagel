@@ -15,11 +15,20 @@
   "lease_expires": "2026-12-20T18:09:29.945304729Z",
   "defer_until": null,
   "created_at": "2026-12-20T17:54:11.402011721Z",
-  "updated_at": "2026-12-20T17:54:29.945304729Z",
+  "updated_at": "2026-12-20T18:00:17.465518429Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "440b3d0c",
+      "at": "2026-12-20T18:00:17.465517521Z",
+      "author": "Travis/b59b6023",
+      "text": "bin/bagel-plot written by a sub-agent (PEP 723 script, matplotlib). First figure: bench/full/figures/transmark01-curves.{pdf,png}. Untested with --labels and with ten tools.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "420f9a8",
