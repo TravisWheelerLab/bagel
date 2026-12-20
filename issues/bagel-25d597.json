@@ -15,7 +15,7 @@
   "lease_expires": "2026-12-20T12:30:30.748189036Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.574730504Z",
-  "updated_at": "2026-12-20T12:23:32.314613049Z",
+  "updated_at": "2026-12-20T12:24:46.066946965Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -33,6 +33,14 @@
       "at": "2026-12-20T12:23:32.314609456Z",
       "author": "Travis/b59b6023",
       "text": "Full-size benchmark generated on 2026-12-20 with the unmodified generator (Tyr codon table as shipped), in `~/notebook/2026/12-20-petascale-benchmarking/bench/full-orig`.\n\nCommand: `transmark-create --pre --seed 1 -N 10 -L 100000000 -R 10 -E 10 --maxtrain 30 --maxtest 20 --maxfams 1500 -D Pfam-A.39.0.first49000.seed transmark00 train-test.DNA.tfile train-test.AA.tfile ~/bin ~/src/hmmer-3.4/easel/miniapps transmark3-bg.hmm 0.0`\n\nResult: 1500 families, 28,431 positives, 50,000 decoy ORFs, 10 targets totalling 1,033,671,265 nt.\n\nsha256:\n\n- `transmark00.fa` 39f1b53af5aeb0cac27f86918e48a1ecc807c8cf32f81d785245f06199fce8c6\n- `transmark00.pos` 86bd0252b405f55da2ceb051ec3defdc985d6836e92c0738806dc9c616e86bf1\n- `transmark00.AA.msa` 4871dd568c5d96287e231be4364f8e029cd958096cf2617c07dc492971fdff19\n- `transmark00.DNA.msa` f6093138f223ac518eb77e65498ff1c53d3afdc539d2f938b63999681bdbfc1f\n- `transmark00.tbl` 23844ec30bc0db1c336fe063a86afec94646f60349ebd13361e253f1f65e029b\n\nI have not rerun it to confirm that the same seed reproduces these checksums.\n\nIf Travis decides to fix the codon table (bagel-ec5c50), this benchmark is replaced. A run of hmmsearch-orfs, mmseqs-profile and nhmmer on it at 32 threads started in `bench/full-orig/run1` to get timings at this size.",
+      "commit": "0e59e77",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "5a580cf3",
+      "at": "2026-12-20T12:24:46.066946207Z",
+      "author": "Travis/b59b6023",
+      "text": "Reproducibility checked on 2026-12-20: a second run of the same command with `--seed 1` gave byte-identical `.fa`, `.pos`, `.AA.msa`, `.DNA.msa` and `.tbl` files.",
       "commit": "0e59e77",
       "branch": "dsl2-harness"
     }
