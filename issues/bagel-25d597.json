@@ -15,7 +15,7 @@
   "lease_expires": "2026-12-20T12:30:30.748189036Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.574730504Z",
-  "updated_at": "2026-12-20T12:24:46.066946965Z",
+  "updated_at": "2026-12-20T12:37:55.134293703Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -42,6 +42,14 @@
       "author": "Travis/b59b6023",
       "text": "Reproducibility checked on 2026-12-20: a second run of the same command with `--seed 1` gave byte-identical `.fa`, `.pos`, `.AA.msa`, `.DNA.msa` and `.tbl` files.",
       "commit": "0e59e77",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "abc2a5da",
+      "at": "2026-12-20T12:37:55.134289725Z",
+      "author": "Travis/b59b6023",
+      "text": "Regenerated on 2026-12-20 with the fixed codon table, same command and seed, basename `transmark01`, in `bench/full`. This replaces `transmark00`.\n\n1500 families, 28,431 positives, 50,000 decoy ORFs, 1,033,671,265 nt. The `.pos`, `.AA.msa`, `.DNA.msa` and `.tbl` files are byte-identical to `transmark00`; only the decoy sequences in the targets changed.\n\nsha256 of `transmark01.fa`: ffdcaec055e572002dbb49145f8c49f7f3f8493c404e6ddb2281e460a8bce6c9",
+      "commit": "420f9a8",
       "branch": "dsl2-harness"
     }
   ],
