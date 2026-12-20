@@ -1,0 +1,30 @@
+{
+  "id": "bagel-cd82fa",
+  "title": "Plot fraction of positives found against false positives per query",
+  "body": "Section 5.3 will show one figure for benchmark 1. Add a script that reads curves.tsv from one or more runs and draws one line per tool, with false positives per query on a log axis.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "labels": [
+    "harness"
+  ],
+  "parent": "bagel-080beb",
+  "blocked_by": [],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-12-20T17:54:11.402011721Z",
+  "updated_at": "2026-12-20T17:54:11.402011721Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    "closed": null
+  }
+}
