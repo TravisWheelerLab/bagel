@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# One line per domain, with the domain's independent E-value and bit score.
+# hmmsearch --domtblout columns: 4 query, 13 i-Evalue, 14 domain score,
+# 18 ali from, 19 ali to (amino acid positions in the ORF). The ORF description
+# written by esl-translate carries "source=<target> coords=<start>..<end>" in
+# nucleotides, with start > end on the reverse strand.
+set -euo pipefail
+searched=$1
+awk -v OFS='\t' '
+!/^#/ {
+    src = ""; s = 0; e = 0
+    for (i = 23; i <= NF; i++) {
+        if ($i ~ /^source=/) { src = substr($i, 8) }
+        if ($i ~ /^coords=/) { split(substr($i, 8), c, "[.][.]"); s = c[1]; e = c[2] }
+    }
+    q = $4; sub(/^TRAIN\./, "", q)
+    if (s <= e) { from = s + 3 * ($18 - 1); to = s + 3 * $19 - 1 }
+    else        { from = s - 3 * ($18 - 1); to = s - 3 * $19 + 1 }
+    print $13, $14, from, to, src, q
+}' "$searched/hits.domtbl"

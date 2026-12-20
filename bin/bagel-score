@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Score the hits of one search tool on a transmark benchmark.
+
+Rules, ported from the transmark scripts of the BATH paper:
+
+1. Hits are sorted by E-value ascending, then bitscore descending, then
+   target name, then from coordinate.
+2. Redundancy removal: within one (query family, target, strand), a hit is
+   dropped if it overlaps an already kept, better hit by more than 0.5 of
+   the shorter of the two lengths.
+3. A kept hit matches a planted positive in the same target if the overlap
+   is more than 0.5 of the shorter length, whatever the family. If several
+   positives qualify, the one with the largest overlap fraction is used.
+   The strand relation (same or opposite) is recorded.
+4. Classification: TP if the matched positive belongs to the query family,
+   the strand is the same, and no better hit already found it. FP if the
+   hit matches no positive. All other hits are ignored (positive of another
+   family, opposite strand, repeat hit to a found positive).
+
+Inputs: .pos (fam/idx target source start end, 1-based, start > end means
+reverse strand), .tbl (one line per query family), and a hits file of six
+tab-separated columns: evalue bitscore from to target_name query_family.
+Outputs are P.annotated.tsv, P.curve.tsv and P.summary.tsv.
+"""
+
+import argparse
+import sys
+from collections import defaultdict
+
+OVERLAP_THRESHOLD = 0.5
+
+
+class Hit:
+    def __init__(self, fields):
+        self.fields = fields
+        self.evalue = float(fields[0])
+        self.bitscore = float(fields[1])
+        start, end = int(fields[2]), int(fields[3])
+        self.strand = "-" if start > end else "+"
+        self.lo, self.hi = min(start, end), max(start, end)
+        self.target = fields[4]
+        self.family = fields[5]
+        self.matched = "-"
+        self.relation = "-"
+        self.cls = "IGNORE"
+
+    def sort_key(self):
+        return (self.evalue, -self.bitscore, self.target, int(self.fields[2]))
+
+
+class Positive:
+    def __init__(self, name, target, start, end):
+        self.name = name
+        self.family = name.rsplit("/", 1)[0]
+        self.target = target
+        self.strand = "-" if start > end else "+"
+        self.lo, self.hi = min(start, end), max(start, end)
+
+
+def overlap_fraction(lo1, hi1, lo2, hi2):
+    """Overlap length divided by the length of the shorter interval."""
+    overlap = min(hi1, hi2) - max(lo1, lo2) + 1
+    if overlap <= 0:
+        return 0.0
+    return overlap / min(hi1 - lo1 + 1, hi2 - lo2 + 1)
+
+
+def read_positives(path):
+    positives = []
+    with open(path) as handle:
+        for line in handle:
+            if not line.strip() or line.startswith("#"):
+                continue
+            f = line.split(None, 4)
+            positives.append(Positive(f[0], f[1], int(f[3]), int(f[4].split()[0])))
+    return positives
+
+
+def count_queries(path):
+    with open(path) as handle:
+        return sum(1 for line in handle if line.strip() and not line.startswith("#"))
+
+
+def read_hits(path, max_evalue=None):
+    hits = []
+    with open(path) as handle:
+        for line in handle:
+            if not line.strip() or line.startswith("#"):
+                continue
+            fields = line.rstrip("\n").split("\t")
+            if len(fields) != 6:
+                raise ValueError("expected 6 tab-separated columns: " + line)
+            hit = Hit(fields)
+            if max_evalue is None or hit.evalue <= max_evalue:
+                hits.append(hit)
+    return hits
+
+
+def remove_redundant(sorted_hits):
+    """Keep a hit unless it overlaps a better kept hit in its group."""
+    kept_by_group = defaultdict(list)
+    kept = []
+    for hit in sorted_hits:
+        group = kept_by_group[(hit.family, hit.target, hit.strand)]
+        if any(overlap_fraction(hit.lo, hit.hi, k.lo, k.hi) > OVERLAP_THRESHOLD
+               for k in group):
+            continue
+        group.append(hit)
+        kept.append(hit)
+    return kept
+
+
+def classify(kept, positives):
+    """Set matched, relation and cls on each kept hit, in rank order."""
+    by_target = defaultdict(list)
+    for pos in positives:
+        by_target[pos.target].append(pos)
+    found = set()
+    for hit in kept:
+        best, best_frac = None, 0.0
+        for pos in by_target.get(hit.target, ()):
+            frac = overlap_fraction(hit.lo, hit.hi, pos.lo, pos.hi)
+            if frac > OVERLAP_THRESHOLD and frac >= best_frac:
+                best, best_frac = pos, frac
+        if best is None:
+            hit.cls = "FP"
+            continue
+        hit.matched = best.name
+        hit.relation = "same" if best.strand == hit.strand else "opposite"
+        if best.family == hit.family and hit.relation == "same" and best.name not in found:
+            hit.cls = "TP"
+            found.add(best.name)
+
+
+def build_curve(kept, n_positives):
+    """Return rows (n_fp, n_tp, frac_found), one per FP plus a final row.
+
+    For an FP row, n_tp counts the TPs ranked before that FP.
+    """
+    def frac(n_tp):
+        return n_tp / n_positives if n_positives else 0.0
+
+    rows = []
+    n_tp = n_fp = 0
+    for hit in kept:
+        if hit.cls == "TP":
+            n_tp += 1
+        elif hit.cls == "FP":
+            n_fp += 1
+            rows.append((n_fp, n_tp, frac(n_tp)))
+    rows.append((n_fp, n_tp, frac(n_tp)))
+    return rows
+
+
+def sensitivity_at(rows, x, n_queries):
+    """frac_found at the last point with fp_per_query <= x."""
+    for n_fp, _, frac in rows[:-1]:
+        if n_fp / n_queries > x * (1 + 1e-9):
+            return frac
+    return rows[-1][2]
+
+
+def minimum_error_rate(kept, n_positives):
+    """Minimum of FP + FN over thresholds, evaluated after each TP or FP."""
+    mer, mer_fn, mer_fp, mer_evalue = n_positives, n_positives, 0, "-"
+    fn, fp = n_positives, 0
+    for hit in kept:
+        if hit.cls == "TP":
+            fn -= 1
+        elif hit.cls == "FP":
+            fp += 1
+        else:
+            continue
+        if fp + fn < mer:
+            mer, mer_fn, mer_fp, mer_evalue = fp + fn, fn, fp, hit.fields[0]
+    return mer, mer_fn, mer_fp, mer_evalue
+
+
+def mean_found_before_first_fp(kept, positives):
+    """Mean over families of (TPs before the family's first FP) / family size."""
+    sizes = defaultdict(int)
+    for pos in positives:
+        sizes[pos.family] += 1
+    tp_count = defaultdict(int)
+    stopped = set()
+    for hit in kept:
+        if hit.family in stopped:
+            continue
+        if hit.cls == "TP":
+            tp_count[hit.family] += 1
+        elif hit.cls == "FP":
+            stopped.add(hit.family)
+    if not sizes:
+        return 0.0
+    return sum(tp_count[f] / n for f, n in sizes.items()) / len(sizes)
+
+
+def score(pos_path, tbl_path, hits_path, max_evalue=None):
+    """Run the full scoring and return a dict of results."""
+    positives = read_positives(pos_path)
+    n_queries = count_queries(tbl_path)
+    hits = read_hits(hits_path, max_evalue)
+    hits.sort(key=Hit.sort_key)
+    kept = remove_redundant(hits)
+    classify(kept, positives)
+    return {
+        "positives": positives,
+        "n_queries": n_queries,
+        "kept": kept,
+        "curve": build_curve(kept, len(positives)),
+    }
+
+
+def format_float(value):
+    return "%.6g" % value
+
+
+def write_outputs(result, tool, prefix, fp_per_query):
+    kept, curve = result["kept"], result["curve"]
+    positives, nq = result["positives"], result["n_queries"]
+    npos = len(positives)
+
+    with open(prefix + ".annotated.tsv", "w") as out:
+        for hit in kept:
+            out.write("\t".join(hit.fields + [hit.matched, hit.relation, hit.cls]) + "\n")
+
+    with open(prefix + ".curve.tsv", "w") as out:
+        out.write("tool\tfp_per_query\tn_fp\tn_tp\tfrac_found\n")
+        for n_fp, n_tp, frac in curve:
+            out.write("%s\t%s\t%d\t%d\t%s\n"
+                      % (tool, format_float(n_fp / nq), n_fp, n_tp, format_float(frac)))
+
+    n_tp = sum(1 for h in kept if h.cls == "TP")
+    n_fp = sum(1 for h in kept if h.cls == "FP")
+    mer, mer_fn, mer_fp, mer_evalue = minimum_error_rate(kept, npos)
+    header = ["tool", "n_queries", "n_positives", "n_hits_kept", "n_tp", "n_fp",
+              "n_ignored", "mer", "mer_fn", "mer_fp", "mer_evalue"]
+    values = [tool, nq, npos, len(kept), n_tp, n_fp, len(kept) - n_tp - n_fp,
+              mer, mer_fn, mer_fp, mer_evalue]
+    for x in fp_per_query:
+        header.append("sens_at_%s_fp_per_query" % x)
+        values.append(format_float(sensitivity_at(curve, float(x), nq)))
+    header.append("mean_frac_found_before_first_fp_per_family")
+    values.append(format_float(mean_found_before_first_fp(kept, positives)))
+    with open(prefix + ".summary.tsv", "w") as out:
+        out.write("\t".join(header) + "\n")
+        out.write("\t".join(str(v) for v in values) + "\n")
+    return header, values
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Score hits on a transmark benchmark.")
+    parser.add_argument("--pos", required=True)
+    parser.add_argument("--tbl", required=True)
+    parser.add_argument("--hits", required=True)
+    parser.add_argument("--tool", required=True)
+    parser.add_argument("--out-prefix", required=True)
+    parser.add_argument("--fp-per-query", default="0.01,0.1,1,10")
+    parser.add_argument("--max-evalue", type=float, default=None)
+    args = parser.parse_args(argv)
+    result = score(args.pos, args.tbl, args.hits, args.max_evalue)
+    xs = [x.strip() for x in args.fp_per_query.split(",") if x.strip()]
+    _, values = write_outputs(result, args.tool, args.out_prefix, xs)
+    print("\t".join(str(v) for v in values))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

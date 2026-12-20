@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# One protein profile per query family, built from the family alignment.
+# The flags follow x-mmseqs and prepare_queries_and_targets.sh in
+# TravisWheelerLab/BATH-paper.
+set -euo pipefail
+queries_aa=$1; queries_dna=$2; targets=$3; out=$4; cpus=$5
+mmseqs createdb "$targets" "$out/targets" > "$out/prepare.log"
+mmseqs convertmsa --identifier-field 0 "$queries_aa" "$out/msa" >> "$out/prepare.log"
+mmseqs msa2profile "$out/msa" "$out/profiles" --match-mode 1 --threads "$cpus" >> "$out/prepare.log"

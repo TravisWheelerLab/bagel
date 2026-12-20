@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
+hmmsearch --cpu "$cpus" -E "$emax" --domE "$emax" -o /dev/null \
+    --domtblout "$out/hits.domtbl" "$prepared/queries.hmm" "$prepared/orfs.fa"

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# nhmmer --tblout columns: 1 target, 3 query, 7 ali from, 8 ali to, 13 E-value, 14 score.
+# nhmmer writes ali from > ali to for reverse-strand hits.
+set -euo pipefail
+searched=$1
+awk -v OFS='\t' '!/^#/ { q = $3; sub(/^TRAIN\./, "", q); print $13, $14, $7, $8, $1, q }' "$searched/hits.tbl"

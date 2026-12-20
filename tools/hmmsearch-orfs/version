@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+hmmsearch -h | sed -n '2s/^# //p'

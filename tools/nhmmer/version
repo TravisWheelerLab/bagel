@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+nhmmer -h | sed -n '2s/^# //p'

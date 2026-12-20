@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Join per-tool scores and resource use into one table.
+
+Reads these files from one directory, where <tool> is the tool name:
+
+  <tool>.summary.tsv    one header line and one data line, from bagel-score
+  <tool>.curve.tsv      the curve from bagel-score
+  <tool>.version        one line, the version string the tool reports
+  <tool>.prepare.time   output of `/usr/bin/time -v` for the prepare stage
+  <tool>.search.time    output of `/usr/bin/time -v` for the search stage
+
+Writes one row per tool to the results table and concatenates the curves.
+Peak memory is the "Maximum resident set size" that GNU time reports. For a
+stage that starts several processes, that is the largest single process, not
+the sum.
+"""
+
+import argparse
+import csv
+import re
+import sys
+from pathlib import Path
+
+
+def parse_wall_clock(text):
+    """Convert GNU time's h:mm:ss or m:ss.ss to seconds."""
+    seconds = 0.0
+    for part in text.split(":"):
+        seconds = seconds * 60 + float(part)
+    return seconds
+
+
+def read_time_file(path):
+    """Return wall seconds, CPU seconds and peak resident memory in GB."""
+    fields = {}
+    for line in path.read_text().splitlines():
+        match = re.match(r"\s*(.+?): (\S+)$", line)
+        if match:
+            fields[match.group(1)] = match.group(2)
+    wall = parse_wall_clock(fields["Elapsed (wall clock) time (h:mm:ss or m:ss)"])
+    cpu = float(fields["User time (seconds)"]) + float(fields["System time (seconds)"])
+    peak_gb = int(fields["Maximum resident set size (kbytes)"]) / 1024 / 1024
+    return wall, cpu, peak_gb
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--dir", type=Path, default=Path("."))
+    parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--curves", type=Path, required=True)
+    args = parser.parse_args()
+
+    summaries = sorted(args.dir.glob("*.summary.tsv"))
+    if not summaries:
+        sys.exit(f"bagel-report: no *.summary.tsv files in {args.dir}")
+
+    rows = []
+    for summary in summaries:
+        tool = summary.name[: -len(".summary.tsv")]
+        with summary.open(newline="") as handle:
+            row = next(csv.DictReader(handle, delimiter="\t"))
+        version_file = args.dir / f"{tool}.version"
+        row["version"] = version_file.read_text().strip() if version_file.exists() else ""
+        for stage in ("prepare", "search"):
+            time_file = args.dir / f"{tool}.{stage}.time"
+            if time_file.exists():
+                wall, cpu, peak_gb = read_time_file(time_file)
+                row[f"{stage}_wall_s"] = f"{wall:.2f}"
+                row[f"{stage}_cpu_s"] = f"{cpu:.2f}"
+                row[f"{stage}_peak_rss_gb"] = f"{peak_gb:.3f}"
+        rows.append(row)
+
+    columns = []
+    for row in rows:
+        for key in row:
+            if key not in columns:
+                columns.append(key)
+    with args.results.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns, delimiter="\t", restval="")
+        writer.writeheader()
+        writer.writerows(rows)
+
+    with args.curves.open("w") as out:
+        for index, curve in enumerate(sorted(args.dir.glob("*.curve.tsv"))):
+            lines = curve.read_text().splitlines()
+            out.write("\n".join(lines if index == 0 else lines[1:]) + "\n")
+
+
+if __name__ == "__main__":
+    main()

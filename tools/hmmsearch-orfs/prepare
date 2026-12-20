@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Protein profile HMMs searched against the six-frame ORFs of the targets.
+# esl-translate keeps ORFs of at least 20 amino acids (its default).
+set -euo pipefail
+queries_aa=$1; queries_dna=$2; targets=$3; out=$4; cpus=$5
+hmmbuild --cpu "$cpus" "$out/queries.hmm" "$queries_aa" > "$out/hmmbuild.log"
+esl-translate "$targets" > "$out/orfs.fa"

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# The DNA targets are the MMseqs2 query database and the profiles are its
+# target database, so MMseqs2 translates the DNA.
+set -euo pipefail
+prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
+mmseqs search "$prepared/targets" "$prepared/profiles" "$out/ali" "$out/tmp" \
+    --threads "$cpus" -e "$emax" > "$out/search.log"
+mmseqs convertalis "$prepared/targets" "$prepared/profiles" "$out/ali" "$out/hits.m8" \
+    --threads "$cpus" --format-output "query,target,qstart,qend,evalue,bits" >> "$out/search.log"
+rm -rf "$out/tmp"
