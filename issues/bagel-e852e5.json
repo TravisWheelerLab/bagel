@@ -3,7 +3,7 @@
   "title": "Replace the DSL1 workflow with a DSL2 workflow that runs one benchmark across a list of tools",
   "body": "Nextflow 25.10.4 is installed and does not accept DSL1, so `transmark-workflow.nf` and the Jinja template cannot run.\n\nThe new workflow will take a benchmark directory and a list of tools. For each tool it will run `prepare` (index and query build), `search`, and `normalize`, then score every tool with one shared scorer and join the results into one table.\n\nKeep the tool contract from `docs/tools.rst` where it still fits: each tool is a directory with metadata and stage executables. Add profiles for local execution and for Apptainer. This machine has Apptainer 1.5.3 and no Docker or SLURM.",
   "type": "feature",
-  "status": "open",
+  "status": "in_progress",
   "priority": 1,
   "labels": [
     "harness"
@@ -11,11 +11,11 @@
   "parent": "bagel-080beb",
   "blocked_by": [],
   "related": [],
-  "assignee": null,
-  "lease_expires": null,
+  "assignee": "Travis/b59b6023",
+  "lease_expires": "2026-12-20T12:32:54.534016353Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.650948221Z",
-  "updated_at": "2026-12-20T12:15:18.650948221Z",
+  "updated_at": "2026-12-20T12:17:54.534016353Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
