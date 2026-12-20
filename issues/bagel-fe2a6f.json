@@ -18,7 +18,7 @@
   "lease_expires": "2026-12-20T13:12:48.059036745Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.725385884Z",
-  "updated_at": "2026-12-20T12:57:48.089973249Z",
+  "updated_at": "2026-12-20T13:48:29.786811838Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -28,6 +28,14 @@
       "at": "2026-12-20T12:57:48.089970081Z",
       "author": "Travis/b59b6023",
       "text": "DIAMOND flags, measured on the tiny benchmark (273 positives) on 2026-12-20 with DIAMOND 2.2.9.\n\nThe BATH-paper wrapper runs `diamond blastx -F 15 --ultra-sensitive -k 0`. DIAMOND then reports one alignment per pair of DNA sequence and protein. A transmark target is one long sequence with many planted copies of a family, so most copies cannot be reported: 50 of 273 positives found (18%).\n\nAdding `--max-hsps 0` gives 189 of 273 (69%) in the same 6.4 s. `--range-culling` on top of that changes nothing. Dropping `-F 15` took 408 s and found 50.\n\nThe BAGEL wrapper uses `--max-hsps 0`. If the DIAMOND numbers in the BATH paper came from the wrapper as it stands in BATH-paper, they understate DIAMOND. I have not checked which flags the paper run used; ask Genevieve Krause.\n\nOther wrapper notes:\n\n- BATH 2.0 runs without frameshift alignment by default and takes `--fs` to turn it on, the reverse of 1.x. There are two wrappers, `bath` and `bath-fs`.\n- tblastn, DIAMOND and LAST have no profile mode, so their queries are all training sequences of each family (31,004 sequences for 1500 families at full size). The scorer keeps the best hit per family at each location.\n- hmmsearch with `--cpu 32` used about 6 cores on the full-size run.\n- `last-train --codon` took more than 10 minutes on the 10 Mb tiny benchmark.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "79759a91",
+      "at": "2026-12-20T13:48:29.786810093Z",
+      "author": "Travis/b59b6023",
+      "text": "LAST, 2026-12-20 (LAST 1655, tiny benchmark, 8 threads).\n\n`last-train --codon`, as called in the BATH-paper scripts, did not finish in 40 minutes. Its codon loop stops only when the integer gap and frameshift costs repeat exactly and the 64x21 score matrix is within 1 of an earlier iteration, and it has no iteration cap. On tiny the costs kept flipping between neighbouring values. The LAST docs say `--codon` needs a lot of related sequence (`last-train.rst`, Troubleshooting; `last-cookbook.rst`, \"Comparing DNA to proteins\"). A transmark target is about 1% planted domains, so I expect the same at full size, though nobody has tried it.\n\nThe wrapper now runs without training: `lastdb -q -c`, then `lastal -pBL62 -F15 -m100 -D <total length / emax> -K1 -fTAB`. `-m100` is from the cookbook example. `-F15` is the value in LAST test suite, not a documented recommendation.\n\nResult on tiny: 220 of 273 positives found with 5 false positives, 80.6% at 1 false positive per query. All 220 are on the correct strand, 113 of them reverse. Search took 142 s; with `-m10` it took 51 s and found 206.\n\nScaling is the open problem. 142 s for 290 query proteins against 10 Mb, scaled linearly to 31,004 proteins against 1 Gb, is weeks. Linear scaling in the number of query proteins is an assumption; a test of the full query set against the 10 Mb target is running in `bench/tiny/last-debug/scale`.\n\nTravis should decide whether LAST stays in the set with untrained parameters, and at which `-m`.",
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     }
