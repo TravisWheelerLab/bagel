@@ -15,11 +15,20 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.601475219Z",
-  "updated_at": "2026-12-20T12:15:18.601475219Z",
+  "updated_at": "2026-12-20T12:21:39.736524173Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "9abac8af",
+      "at": "2026-12-20T12:21:39.73652278Z",
+      "author": "Travis/b59b6023",
+      "text": "Measured on 2026-12-20. I generated a 10 Mb benchmark with the unmodified generator, `--seed 1` and `-D` on the first 49,000 alignments of Pfam 39.0 seed, then read the 500 decoys in `.pfa.orf` in frame.\n\n- 392 of 500 decoys (78%) contain an in-frame stop codon. The mean is 2.7 stops per decoy.\n- Every stop is `TAG`: 1344 `TAG` codons against 1305 `TAT`, and no `TAA` or `TGA`. That is the pattern the codon table predicts.\n- The median decoy is 120 codons long, and its longest stretch without a stop is a median of 71 codons, 60% of the decoy.\n\nSo the decoys in a benchmark built with the current code are mostly broken reading frames, shorter than intended. A tool that searches ORFs sees a shuffled-protein decoy as two or three fragments.\n\nSeparate finding: `transmark-create` stops with \"Ran out of space to store MSA names, limit is 50000\" on the full Pfam 39.0 seed file, which has 53,275 alignments. I used the first 49,000 as a workaround. Raising `MAX_DECOY_MSA_NAMES` at line 276 would remove the need.",
+      "commit": "0e59e77",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
