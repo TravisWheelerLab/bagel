@@ -3,7 +3,7 @@
   "title": "Install tblastn, DIAMOND, LAST and BATH with pinned versions",
   "body": "None of the four is on PATH on this machine. Prefer Apptainer images or release binaries so the versions can be cited in the paper.",
   "type": "chore",
-  "status": "open",
+  "status": "closed",
   "priority": 2,
   "labels": [
     "tools"
@@ -17,16 +17,19 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.752581799Z",
-  "updated_at": "2026-12-20T12:15:18.752581799Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-20T12:57:48.031391059Z",
+  "closed_at": "2026-12-20T12:57:48.031391059Z",
+  "close_reason": "Installed on 2026-12-20 under `~/notebook/2026/12-20-petascale-benchmarking/sw/`, each with `bin/`: BLAST+ 2.17.0 (prebuilt, md5 checked), DIAMOND 2.2.9 (prebuilt), LAST 1655 (source, commit 74853097), BATH v2.0.0-rc9 (source, commit b5b6282a, with easel branch `BATH` at 95d42f11), pyrodigal 3.7.1 (uv venv). BATH 2.x has only release candidates; the latest 1.x tag is v1.0.4. The 2.0 program prints \"BATH 2.0 (May 2026)\" without the rc suffix, so cite the tag.",
+  "resolution": "done",
   "notes": [],
   "stamps": {
     "created": {
       "commit": "0e59e77",
       "branch": "main"
     },
-    "closed": null
+    "closed": {
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    }
   }
 }
