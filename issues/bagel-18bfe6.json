@@ -15,7 +15,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:37:55.105938775Z",
-  "updated_at": "2026-12-20T13:29:42.956311508Z",
+  "updated_at": "2026-12-20T15:52:18.423013648Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -25,6 +25,14 @@
       "at": "2026-12-20T13:29:42.956310674Z",
       "author": "Travis/b59b6023",
       "text": "First result, tiny benchmark (273 positives, no decoy ORFs), 2026-12-20, pyrodigal 3.7.1 in `-p meta` mode: pyrodigal predicted 4465 genes in the 10 Mb target. hmmsearch on those genes found 52% of positives at 1 false positive per query. hmmsearch on `esl-translate` ORFs found 86%. The wrapper is `tools/hmmsearch-pyrodigal`. Still to do: count how many positives lie inside a predicted gene, and repeat at full size (running in `bench/full/run2`).",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "f58683bc",
+      "at": "2026-12-20T15:52:18.423012783Z",
+      "author": "Travis/b59b6023",
+      "text": "Full size, `transmark01`, 2026-12-20. Pyrodigal 3.7.1 `-p meta` predicted 467,308 genes in the 1.03 Gb targets in 268 s, with a 15.1 GB peak.\n\nOf the 28,431 planted positives, 17,236 (60.6%) lie at least half inside a predicted gene on the same strand, and 16,185 (56.9%) lie at least 90% inside a predicted gene on either strand. I did not check reading frame.\n\nhmmsearch on the predicted genes found 46.8% of positives at 1 false positive per query. So gene prediction alone loses about 40% of the positives before any search.\n\nThe comparison run, hmmsearch on `esl-translate` ORFs (33.7 million ORFs), was about half done after 3 h 11 min in `bench/full/run1`.",
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     }
