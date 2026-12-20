@@ -21,7 +21,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.776916153Z",
-  "updated_at": "2026-12-20T19:53:57.639444424Z",
+  "updated_at": "2026-12-20T19:59:14.728709627Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -55,6 +55,14 @@
       "at": "2026-12-20T19:53:57.639443185Z",
       "author": "Travis/b59b6023",
       "text": "hmmsearch on esl-translate ORFs, transmark01, scored by hand from the run1 work directory: 78.0% at 1 FP/query, 81.0% at 10, MER 7,112 (6,724 FN + 388 FP), search 6 h 2 min wall at --cpu 32 (85,417 s user + 37,533 s system CPU, about 5.7 cores busy), 0.7 GB peak. 33.7 M ORFs.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "34104a61",
+      "at": "2026-12-20T19:59:14.728708274Z",
+      "author": "Travis/b59b6023",
+      "text": "nhmmer on transmark01 (run1): 55.8% at 1 FP/query, 59.6% at 10, MER 13,552, search 4,474 s, 3.2 GB. All nine tools are now scored; figure with all nine is bench/full/figures/transmark01-curves.{pdf,png}, input all-tools.curves.tsv. Workflow scores for hmmsearch-orfs and mmseqs-profile match the hand scoring.",
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     }
