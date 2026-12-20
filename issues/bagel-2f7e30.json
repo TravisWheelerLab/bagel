@@ -21,7 +21,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.776916153Z",
-  "updated_at": "2026-12-20T17:53:16.258075253Z",
+  "updated_at": "2026-12-20T18:22:11.593694946Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -39,6 +39,14 @@
       "at": "2026-12-20T17:53:16.258074388Z",
       "author": "Travis/b59b6023",
       "text": "MMseqs2 profile search on transmark01, scored by hand from the run1 work directory while hmmsearch-orfs is still running: 66.4% of positives found at 1 FP/query, 68.3% at 10, MER 10,381 (10,049 FN + 332 FP), search 102 s wall, 4.4 GB peak. hmmsearch on esl-translate ORFs is at 1,293 of 1,500 query families after 5 h 12 min (33.7 M ORFs, about 6 cores busy with --cpu 32); nhmmer runs after it.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "da153840",
+      "at": "2026-12-20T18:22:11.593693925Z",
+      "author": "Travis/b59b6023",
+      "text": "Full-size rerun of LAST and DIAMOND with the corrected E-value limits (bench/full/run4; run3 and the DIAMOND row of run2 are superseded). LAST: 66.0% at 1 FP/query, 68.8% at 10, MER 10,610, 373,209 false positives, search 891 s, 3.7 GB. DIAMOND: 58.9% at 1 and at 10, MER 11,755, 168 false positives, 396 s, 7.6 GB; unchanged by the looser limit.",
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     }
