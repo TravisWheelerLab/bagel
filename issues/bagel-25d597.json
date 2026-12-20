@@ -3,7 +3,7 @@
   "title": "Generate the transmark benchmark with a fixed seed",
   "body": "Build `transmark-create` from `BATH-paper/transmark` against a built HMMER 3.4 tree and run it with `--pre --seed`, using the train/test seed files that ship in that repo as zips.\n\nThe BATH-paper README gives this command for the paper run: `--pre -N 10 -L 100000000 -R 10 -E 10 --maxtrain 30 --maxtest 20 --maxfams 1500 -D Pfam-A.seed`. That makes ten 100 Mb target sequences. Start with a small run (`-N 1 -L 10000000`) to check the outputs before the full size.\n\nInputs we still have to fetch: `Pfam-A.seed` (only `Pfam-A.hmm` is in `/data/Pfam`) and BLAST+ with `tblastn`.\n\nRecord the command, seed, Pfam release and output checksums in a note here. No copy of a generated benchmark is published anywhere we have found, and the generator seeds from the clock unless `--seed` is given.",
   "type": "task",
-  "status": "open",
+  "status": "in_progress",
   "priority": 1,
   "labels": [
     "benchmark1"
@@ -11,11 +11,11 @@
   "parent": "bagel-080beb",
   "blocked_by": [],
   "related": [],
-  "assignee": null,
-  "lease_expires": null,
+  "assignee": "Travis/b59b6023",
+  "lease_expires": "2026-12-20T12:30:30.748189036Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.574730504Z",
-  "updated_at": "2026-12-20T12:15:18.574730504Z",
+  "updated_at": "2026-12-20T12:15:30.748189036Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
