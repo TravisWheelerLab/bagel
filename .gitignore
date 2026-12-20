@@ -413,3 +413,6 @@ cython_debug/
 
 # Dependency directories (remove the comment below to include it)
 # vendor/
+# Editor settings are not tracked.
+.idea/
+.vscode/

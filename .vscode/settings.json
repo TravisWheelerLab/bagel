@@ -1,4 +1,0 @@
-{
-    "restructuredtext.syntaxHighlighting.disabled": true,
-    "restructuredtext.confPath": "${workspaceFolder}/docs"
-}
