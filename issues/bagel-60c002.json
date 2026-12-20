@@ -3,7 +3,7 @@
   "title": "Decide: which tools go in the paper comparison",
   "body": "BATH-paper has wrappers with exact flags for BATH (with and without frameshift), tblastn, MMseqs2 (profile), DIAMOND blastx, LAST and nhmmer. The 2017 `transmark` repo adds exonerate, spaln and blastn.\n\nInstalled on this machine on 2026-12-20: HMMER 3.4, MMseqs2, nail 0.5.0, blastn. Missing: tblastn, DIAMOND, LAST, BATH.\n\nProposed set: BATH, tblastn, MMseqs2, DIAMOND, LAST, and hmmsearch on `esl-translate` ORFs. Travis decides.",
   "type": "decision",
-  "status": "open",
+  "status": "closed",
   "priority": 1,
   "labels": [
     "tools"
@@ -15,16 +15,19 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.625204795Z",
-  "updated_at": "2026-12-20T12:15:18.625204795Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-20T12:37:55.074847736Z",
+  "closed_at": "2026-12-20T12:37:55.074847736Z",
+  "close_reason": "Travis approved the proposed set on 2026-12-20: BATH, tblastn, MMseqs2, DIAMOND, LAST, and hmmsearch on translated ORFs. He also asked for a test of pyrodigal in place of esl-translate for the tools that need ORFs.",
+  "resolution": "done",
   "notes": [],
   "stamps": {
     "created": {
       "commit": "0e59e77",
       "branch": "main"
     },
-    "closed": null
+    "closed": {
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    }
   }
 }
