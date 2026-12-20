@@ -3,7 +3,7 @@
   "title": "Record wall time, CPU time and peak memory for every tool stage",
   "body": "The BATH-paper wrappers time only the search call and record no memory. Use the Nextflow trace file, or wrap each stage in `/usr/bin/time -v`, and report index building separately from search.",
   "type": "feature",
-  "status": "open",
+  "status": "in_progress",
   "priority": 2,
   "labels": [
     "harness"
@@ -13,11 +13,11 @@
     "bagel-e852e5"
   ],
   "related": [],
-  "assignee": null,
-  "lease_expires": null,
+  "assignee": "Travis/b59b6023",
+  "lease_expires": "2026-12-20T20:14:14.701365869Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.676294634Z",
-  "updated_at": "2026-12-20T12:15:18.676294634Z",
+  "updated_at": "2026-12-20T19:59:14.701365869Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
