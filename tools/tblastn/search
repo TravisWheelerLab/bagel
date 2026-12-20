@@ -1,5 +1,24 @@
 #!/usr/bin/env bash
+# The query sequences are dealt into cpus/4 files and one 4-thread tblastn per
+# file runs at the same time. On a 1 Gb target with 2,067 queries, one
+# 32-thread job took 333 s, four 8-thread jobs 171 s and eight 4-thread jobs
+# 137 s, with the same hits each time. A tblastn E-value depends on the query
+# and the database, not on the other queries in the file.
 set -euo pipefail
 prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
-tblastn -num_threads "$cpus" -evalue "$emax" -db "$prepared/targets" -query "$prepared/queries.fa" \
-    -outfmt "6 qseqid sseqid sstart send evalue bitscore" -out "$out/hits.tsv"
+threads=4
+jobs=$(( cpus / threads ))
+if [ "$jobs" -lt 1 ]; then jobs=1; threads=$cpus; fi
+awk -v n="$jobs" -v prefix="$out/part" \
+    '/^>/ { file = prefix "." (i++ % n) ".fa" } { print > file }' "$prepared/queries.fa"
+pids=()
+for part in "$out"/part.*.fa; do
+    tblastn -num_threads "$threads" -evalue "$emax" -db "$prepared/targets" -query "$part" \
+        -outfmt "6 qseqid sseqid sstart send evalue bitscore" -out "${part%.fa}.hits" &
+    pids+=($!)
+done
+failed=0
+for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+[ "$failed" -eq 0 ] || { echo "a tblastn job failed" >&2; exit 1; }
+cat "$out"/part.*.hits > "$out/hits.tsv"
+rm "$out"/part.*.fa "$out"/part.*.hits
