@@ -18,11 +18,20 @@
   "lease_expires": "2026-12-20T13:12:48.059036745Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.725385884Z",
-  "updated_at": "2026-12-20T12:57:48.059036745Z",
+  "updated_at": "2026-12-20T12:57:48.089973249Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "0fac409b",
+      "at": "2026-12-20T12:57:48.089970081Z",
+      "author": "Travis/b59b6023",
+      "text": "DIAMOND flags, measured on the tiny benchmark (273 positives) on 2026-12-20 with DIAMOND 2.2.9.\n\nThe BATH-paper wrapper runs `diamond blastx -F 15 --ultra-sensitive -k 0`. DIAMOND then reports one alignment per pair of DNA sequence and protein. A transmark target is one long sequence with many planted copies of a family, so most copies cannot be reported: 50 of 273 positives found (18%).\n\nAdding `--max-hsps 0` gives 189 of 273 (69%) in the same 6.4 s. `--range-culling` on top of that changes nothing. Dropping `-F 15` took 408 s and found 50.\n\nThe BAGEL wrapper uses `--max-hsps 0`. If the DIAMOND numbers in the BATH paper came from the wrapper as it stands in BATH-paper, they understate DIAMOND. I have not checked which flags the paper run used; ask Genevieve Krause.\n\nOther wrapper notes:\n\n- BATH 2.0 runs without frameshift alignment by default and takes `--fs` to turn it on, the reverse of 1.x. There are two wrappers, `bath` and `bath-fs`.\n- tblastn, DIAMOND and LAST have no profile mode, so their queries are all training sequences of each family (31,004 sequences for 1500 families at full size). The scorer keeps the best hit per family at each location.\n- hmmsearch with `--cpu 32` used about 6 cores on the full-size run.\n- `last-train --codon` took more than 10 minutes on the 10 Mb tiny benchmark.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
