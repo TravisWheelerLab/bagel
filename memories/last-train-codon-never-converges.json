@@ -1,0 +1,10 @@
+{
+  "slug": "last-train-codon-never-converges",
+  "text": "`last-train --codon` (LAST 1655) has no iteration cap and never met its stopping test on the tiny transmark benchmark: too few related segments for 1344 rates. The `tools/last` wrapper skips training and runs `lastal -pBL62 -F15 -m100`. Details in the notes on bagel-fe2a6f.",
+  "created_at": "2026-12-20T13:48:29.751252347Z",
+  "updated_at": "2026-12-20T13:48:29.751252347Z",
+  "stamp": {
+    "commit": "420f9a8",
+    "branch": "dsl2-harness"
+  }
+}
