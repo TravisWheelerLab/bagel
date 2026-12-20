@@ -1,0 +1,32 @@
+{
+  "id": "bagel-683798",
+  "title": "Rewrite section 5.3 with results, and separate completed work from planned work",
+  "body": "Add a results table and a figure (fraction of positives found against false positives per query, one curve per tool), plus run time and peak memory. State which benchmarks were run and which remain planned. Draft the reply to the reviewer.\n\nThe manuscript source is not in this repo. Ask Travis where it lives.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "labels": [
+    "paper"
+  ],
+  "parent": "bagel-080beb",
+  "blocked_by": [
+    "bagel-2f7e30"
+  ],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-12-20T12:15:18.851659115Z",
+  "updated_at": "2026-12-20T12:15:18.851659115Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "0e59e77",
+      "branch": "main"
+    },
+    "closed": null
+  }
+}
