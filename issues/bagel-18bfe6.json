@@ -1,0 +1,30 @@
+{
+  "id": "bagel-18bfe6",
+  "title": "Test pyrodigal in place of esl-translate for ORF-based tools",
+  "body": "Travis asked for this on 2026-12-20. Add a second hmmsearch wrapper that gets its protein targets from pyrodigal, and compare it with the `esl-translate` wrapper on the same benchmark.\n\nThe transmark targets are simulated background with planted domains, not whole genes with start codons and ribosome binding sites. Pyrodigal may call few of the planted domains for that reason. Report the fraction of positives that fall inside a predicted gene, alongside the search results.",
+  "type": "feature",
+  "status": "open",
+  "priority": 1,
+  "labels": [
+    "tools"
+  ],
+  "parent": "bagel-080beb",
+  "blocked_by": [],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-12-20T12:37:55.105938775Z",
+  "updated_at": "2026-12-20T12:37:55.105938775Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    "closed": null
+  }
+}
