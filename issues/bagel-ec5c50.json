@@ -1,0 +1,30 @@
+{
+  "id": "bagel-ec5c50",
+  "title": "Decide: fix the Tyr codon table in transmark-create before regenerating?",
+  "body": "`transmark-create.c` line 2692 lists `TAT` and `TAG` as the Tyr codons. `TAG` is a stop codon, so about half the Tyr residues in the shuffled decoy ORFs become stops. This is from reading the code; nobody has run a check yet.\n\nFixing it (`TAG` to `TAC`) makes the decoys longer open reading frames, and a benchmark built that way will differ from the one in the BATH paper. Travis and Genevieve Krause should decide.",
+  "type": "decision",
+  "status": "open",
+  "priority": 1,
+  "labels": [
+    "benchmark1"
+  ],
+  "parent": "bagel-080beb",
+  "blocked_by": [],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-12-20T12:15:18.601475219Z",
+  "updated_at": "2026-12-20T12:15:18.601475219Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "0e59e77",
+      "branch": "main"
+    },
+    "closed": null
+  }
+}
