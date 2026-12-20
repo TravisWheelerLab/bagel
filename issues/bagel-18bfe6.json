@@ -15,11 +15,20 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:37:55.105938775Z",
-  "updated_at": "2026-12-20T12:37:55.105938775Z",
+  "updated_at": "2026-12-20T13:29:42.956311508Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "4f668c07",
+      "at": "2026-12-20T13:29:42.956310674Z",
+      "author": "Travis/b59b6023",
+      "text": "First result, tiny benchmark (273 positives, no decoy ORFs), 2026-12-20, pyrodigal 3.7.1 in `-p meta` mode: pyrodigal predicted 4465 genes in the 10 Mb target. hmmsearch on those genes found 52% of positives at 1 false positive per query. hmmsearch on `esl-translate` ORFs found 86%. The wrapper is `tools/hmmsearch-pyrodigal`. Still to do: count how many positives lie inside a predicted gene, and repeat at full size (running in `bench/full/run2`).",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "420f9a8",
