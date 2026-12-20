@@ -3,7 +3,7 @@
   "title": "Write tool wrappers for the chosen tools",
   "body": "One directory per tool with `prepare`, `search` and `normalize` executables and a pinned version. Take the command lines from the BATH-paper `x-*` scripts and `prepare_queries_and_targets.sh`.\n\nReverse-strand hits must be written with `from > to`. A tool that always reports `from < to` would have each of its reverse-strand true positives scored as opposite-strand and ignored.\n\nStart with hmmsearch on `esl-translate` ORFs and MMseqs2, because both are already installed here.",
   "type": "feature",
-  "status": "open",
+  "status": "in_progress",
   "priority": 1,
   "labels": [
     "tools"
@@ -14,11 +14,11 @@
     "bagel-60c002"
   ],
   "related": [],
-  "assignee": null,
-  "lease_expires": null,
+  "assignee": "Travis/b59b6023",
+  "lease_expires": "2026-12-20T13:12:48.059036745Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.725385884Z",
-  "updated_at": "2026-12-20T12:15:18.725385884Z",
+  "updated_at": "2026-12-20T12:57:48.059036745Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
