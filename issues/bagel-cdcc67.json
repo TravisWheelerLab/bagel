@@ -3,7 +3,7 @@
   "title": "Bring the Python CLI and metadata into line with the new workflow, or remove them",
   "body": "`load_tool` and `validate_tool` are empty, `60pid.json` uses `family` where the loader expects `family_name`, and `run_aws_batch` returns before it launches anything. Decide whether `bagel run` stays as a thin launcher for the DSL2 workflow or goes away, then make the docs match.",
   "type": "chore",
-  "status": "open",
+  "status": "in_progress",
   "priority": 3,
   "labels": [
     "harness"
@@ -13,11 +13,11 @@
     "bagel-e852e5"
   ],
   "related": [],
-  "assignee": null,
-  "lease_expires": null,
+  "assignee": "Travis/b59b6023",
+  "lease_expires": "2026-12-20T21:47:26.518591633Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.896369071Z",
-  "updated_at": "2026-12-20T12:15:18.896369071Z",
+  "updated_at": "2026-12-20T21:32:26.518591633Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
