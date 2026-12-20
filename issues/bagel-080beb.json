@@ -1,0 +1,30 @@
+{
+  "id": "bagel-080beb",
+  "title": "Team 3 benchmark results for the PSSS paper revision",
+  "body": "A reviewer of arXiv 2505.06395 wrote that Team 3 (section 5.3) \"provides no tool-performance comparisons\" and asked that completed results be separated from planned work.\n\nWe will close this when BAGEL has run at least the transmark benchmark on several translated-search tools and the paper section reports sensitivity, false positives, run time and memory from those runs.\n\nState on 2026-12-20, from reading both repos:\n\n- `TravisWheelerLab/BAGEL` runs only a mock tool, through a Nextflow DSL1 workflow that Nextflow 25.10 rejects.\n- `NCBI-Codeathons/psss-team3-hard-annotation` holds no benchmark data and no scorer. Its link to `benchmarks/transmark` is dead.\n- `TravisWheelerLab/BATH-paper/transmark` holds a maintained generator (`transmark-create.c`), per-tool Perl wrappers, and scoring scripts. Genevieve Krause last changed it in July 2026.",
+  "type": "milestone",
+  "status": "open",
+  "priority": 1,
+  "labels": [
+    "paper"
+  ],
+  "parent": null,
+  "blocked_by": [],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-12-20T12:14:44.760252072Z",
+  "updated_at": "2026-12-20T12:14:44.760252072Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "0e59e77",
+      "branch": "main"
+    },
+    "closed": null
+  }
+}
