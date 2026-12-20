@@ -15,7 +15,7 @@
   "lease_expires": "2026-12-20T12:30:30.748189036Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.574730504Z",
-  "updated_at": "2026-12-20T12:37:55.134293703Z",
+  "updated_at": "2026-12-20T22:36:54.912680777Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -50,6 +50,14 @@
       "author": "Travis/b59b6023",
       "text": "Regenerated on 2026-12-20 with the fixed codon table, same command and seed, basename `transmark01`, in `bench/full`. This replaces `transmark00`.\n\n1500 families, 28,431 positives, 50,000 decoy ORFs, 1,033,671,265 nt. The `.pos`, `.AA.msa`, `.DNA.msa` and `.tbl` files are byte-identical to `transmark00`; only the decoy sequences in the targets changed.\n\nsha256 of `transmark01.fa`: ffdcaec055e572002dbb49145f8c49f7f3f8493c404e6ddb2281e460a8bce6c9",
       "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "0d71626a",
+      "at": "2026-12-20T22:36:54.912679214Z",
+      "author": "Travis/b59b6023",
+      "text": "Travis 2026-12-20: benchmark 1 has no frameshifts, and that is the default he wants. Confirmed for transmark01: the last transmark-create argument is the frameshift rate and was 0.0, transmark01.loc (frameshift locations) is empty, and all 28,431 positives have a length divisible by 3. That is why bath and bath-fs score the same. A frameshifted variant (BATH-paper's example uses 0.01) would be a separate benchmark; not requested.",
+      "commit": "9a959b3",
       "branch": "dsl2-harness"
     }
   ],
