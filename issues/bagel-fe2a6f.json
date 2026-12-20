@@ -18,7 +18,7 @@
   "lease_expires": "2026-12-20T13:12:48.059036745Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.725385884Z",
-  "updated_at": "2026-12-20T13:48:29.786811838Z",
+  "updated_at": "2026-12-20T13:51:43.403804289Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -36,6 +36,14 @@
       "at": "2026-12-20T13:48:29.786810093Z",
       "author": "Travis/b59b6023",
       "text": "LAST, 2026-12-20 (LAST 1655, tiny benchmark, 8 threads).\n\n`last-train --codon`, as called in the BATH-paper scripts, did not finish in 40 minutes. Its codon loop stops only when the integer gap and frameshift costs repeat exactly and the 64x21 score matrix is within 1 of an earlier iteration, and it has no iteration cap. On tiny the costs kept flipping between neighbouring values. The LAST docs say `--codon` needs a lot of related sequence (`last-train.rst`, Troubleshooting; `last-cookbook.rst`, \"Comparing DNA to proteins\"). A transmark target is about 1% planted domains, so I expect the same at full size, though nobody has tried it.\n\nThe wrapper now runs without training: `lastdb -q -c`, then `lastal -pBL62 -F15 -m100 -D <total length / emax> -K1 -fTAB`. `-m100` is from the cookbook example. `-F15` is the value in LAST test suite, not a documented recommendation.\n\nResult on tiny: 220 of 273 positives found with 5 false positives, 80.6% at 1 false positive per query. All 220 are on the correct strand, 113 of them reverse. Search took 142 s; with `-m10` it took 51 s and found 206.\n\nScaling is the open problem. 142 s for 290 query proteins against 10 Mb, scaled linearly to 31,004 proteins against 1 Gb, is weeks. Linear scaling in the number of query proteins is an assumption; a test of the full query set against the 10 Mb target is running in `bench/tiny/last-debug/scale`.\n\nTravis should decide whether LAST stays in the set with untrained parameters, and at which `-m`.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "68f1aa08",
+      "at": "2026-12-20T13:51:43.40380331Z",
+      "author": "Travis/b59b6023",
+      "text": "LAST scaling measured on 2026-12-20: the full query set (31,004 proteins) against the 10 Mb tiny target took 55 s at `-m10` and 121 s at `-m100`, about the same as with 290 proteins. Search time does not grow with the number of query proteins, so the weeks estimate in the previous note was wrong.\n\nCPU time equalled wall time with `-P 8`: lastal used one thread, because it parallelises over the sequences it reads and the target was one sequence. The full benchmark has 10 target sequences, so it will use at most 10 threads. Report that next to its run time.\n\nLAST at `-m100` started at full size in `bench/full/run3`.",
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     }
