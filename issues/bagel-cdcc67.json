@@ -17,11 +17,20 @@
   "lease_expires": "2026-12-20T21:47:26.518591633Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.896369071Z",
-  "updated_at": "2026-12-20T21:32:26.518591633Z",
+  "updated_at": "2026-12-20T21:32:26.54579777Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "81268a15",
+      "at": "2026-12-20T21:32:26.545796852Z",
+      "author": "Travis/b59b6023",
+      "text": "Travis approved deleting the old code. Staged, not committed: removal of bagel/, Pipfile*, pyproject.toml, pytest.ini, .pylintrc, tool/, metadata/, fixtures/, tools/mock-search and the transmark-* DSL1 files; README rewritten for the DSL2 workflow. docs/, .idea/ and .vscode/ left in place; docs/ still describes the 2022 design.",
+      "commit": "f6bfac4",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
