@@ -17,11 +17,20 @@
   "lease_expires": "2026-12-20T20:14:14.701365869Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.676294634Z",
-  "updated_at": "2026-12-20T19:59:14.701365869Z",
+  "updated_at": "2026-12-20T19:59:14.753701159Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "e2646420",
+      "at": "2026-12-20T19:59:14.753700074Z",
+      "author": "Travis/b59b6023",
+      "text": "Started 2026-12-20 12:58 MST: bench/full/final, one nextflow -bg run of all nine tools at --cpus 32 with the executor budget at 34, so timed stages run one at a time. Expect about 9.5 h (hmmsearch-orfs alone took 6 h). Working tree snapshot: final/bagel-working-tree.tgz, sha256 1f519322..., on top of commit in final/bagel-HEAD.txt. The machine is shared; check load before trusting the timings.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
