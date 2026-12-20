@@ -3,7 +3,7 @@
   "title": "Port the transmark scoring rules to one Python scorer that emits a results table",
   "body": "Start from `transmark-idpositives.py` and `mer_to_roc.py` in BATH-paper. Input is the normalized hit line `evalue bits from to target query_family` plus the `.pos` and `.tbl` files.\n\nRules to keep, as read from `transmark-mer.pl` and `transmark-rocplot.c`:\n\n- A hit is a true positive when it overlaps a planted positive of the query family on the same strand by more than half of the shorter of the two, and it is the best-scoring hit to that positive.\n- A hit that overlaps no positive is a false positive. That includes hits to the shuffled decoy ORFs.\n- Hits to another family, to the opposite strand, or to an already-found positive are ignored.\n\nOutputs per tool: fraction of positives found at 0.01, 0.1, 1 and 10 false positives per query, MER, and the full curve for plotting.\n\nTwo things to check while porting. `mer_to_roc.py` divides by the number of families that produced hits, not the number in `.tbl`. `transmark-idpositives.py` carries `matching_idx` over from the previous hit when a target has no positives.\n\nTest the port against `transmark-mer.pl` output on the small benchmark.",
   "type": "feature",
-  "status": "open",
+  "status": "in_progress",
   "priority": 1,
   "labels": [
     "scoring"
@@ -11,11 +11,11 @@
   "parent": "bagel-080beb",
   "blocked_by": [],
   "related": [],
-  "assignee": null,
-  "lease_expires": null,
+  "assignee": "Travis/b59b6023",
+  "lease_expires": "2026-12-20T12:35:23.262302601Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.70266529Z",
-  "updated_at": "2026-12-20T12:15:18.70266529Z",
+  "updated_at": "2026-12-20T12:20:23.262302601Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
