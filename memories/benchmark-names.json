@@ -1,0 +1,10 @@
+{
+  "slug": "benchmark-names",
+  "text": "Benchmark names follow the frameshift rate: transmark00 = 0% (bench/full/transmark00, the default, all results to date), transmark01 = 1% (not generated as of 2026-12-20). Foam notes before the 2026-12-20 rename call the 0% benchmark transmark01.",
+  "created_at": "2026-12-20T22:42:49.253904127Z",
+  "updated_at": "2026-12-20T22:42:49.253904127Z",
+  "stamp": {
+    "commit": "9a959b3",
+    "branch": "dsl2-harness"
+  }
+}
