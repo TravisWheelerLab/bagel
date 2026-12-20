@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Family-pairwise search: the training sequences form the protein database and
+# the DNA targets are the blastx queries. The flags follow x-diamond in
+# TravisWheelerLab/BATH-paper.
+set -euo pipefail
+queries_aa=$1; queries_dna=$2; targets=$3; out=$4; cpus=$5
+esl-reformat fasta "$queries_aa" > "$out/queries.fa"
+diamond makedb --threads "$cpus" --in "$out/queries.fa" -d "$out/queries" > "$out/makedb.log" 2>&1

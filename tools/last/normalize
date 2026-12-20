@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# lastal -fTAB columns: 1 score, 2 protein name, 3 protein start, 4 protein
+# aligned length, 5 protein strand, 6 protein length, 7 DNA name, 8 DNA start,
+# 9 DNA aligned length in nucleotides, 10 DNA strand, 11 DNA length, 12
+# blocks. The EG= and E= fields follow the blocks column, and E= is the
+# per-database E-value used here. The DNA start is zero-based and, for the
+# reverse strand, counted from the end of the reverse-complemented sequence.
+# The score stands in for the bit score column and is used only to break
+# E-value ties.
+set -euo pipefail
+searched=$1
+awk -v OFS='\t' '
+!/^#/ {
+    e = ""
+    for (i = 12; i <= NF; i++) if ($i ~ /^E=/) e = substr($i, 3)
+    q = $2; sub(/^TRAIN\./, "", q); sub(/\.[0-9]+$/, "", q)
+    if ($10 == "+") { from = $8 + 1;   to = $8 + $9 }
+    else            { from = $11 - $8; to = $11 - $8 - $9 + 1 }
+    print e, $1, from, to, $7, q
+}' "$searched/hits.tab"

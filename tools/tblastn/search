@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
+tblastn -num_threads "$cpus" -evalue "$emax" -db "$prepared/targets" -query "$prepared/queries.fa" \
+    -outfmt "6 qseqid sseqid sstart send evalue bitscore" -out "$out/hits.tsv"

@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+echo "$(hmmsearch -h | sed -n '2s/^# //p'); $(pyrodigal --version)"

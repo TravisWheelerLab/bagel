@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# One line per domain. hmmsearch --domtblout columns: 1 gene name
+# (<target>_<n>), 4 query, 13 i-Evalue, 14 domain score, 18 ali from,
+# 19 ali to (amino acid positions in the gene). The gene description written
+# by pyrodigal is "# <start> # <end> # <strand> # ...", with start < end in
+# nucleotides and strand 1 or -1.
+set -euo pipefail
+searched=$1
+awk -v OFS='\t' '
+!/^#/ {
+    src = $1; sub(/_[0-9]+$/, "", src)
+    s = $24; e = $26; strand = $28
+    q = $4; sub(/^TRAIN\./, "", q)
+    if (strand == 1) { from = s + 3 * ($18 - 1); to = s + 3 * $19 - 1 }
+    else             { from = e - 3 * ($18 - 1); to = e - 3 * $19 + 1 }
+    print $13, $14, from, to, src, q
+}' "$searched/hits.domtbl"

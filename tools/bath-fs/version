@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+bathsearch -h | sed -n '2s/^# //p'

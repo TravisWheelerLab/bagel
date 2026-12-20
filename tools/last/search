@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Translated search of the DNA targets against the protein database.
+# -pBL62 is the BLOSUM62 protein matrix. -F15 aligns DNA to protein with
+# old-style frameshifts at cost 15 (lastal.rst, option -F), which needs no
+# training. -m100 makes the search slower and more sensitive than the default
+# -m10, as in the DNA-versus-protein example of last-cookbook.rst. -K1 drops
+# any alignment whose DNA range lies inside a higher-scoring alignment.
+# last-train --codon was not used: it only stops when the integer frameshift
+# and gap costs repeat exactly, has no iteration limit, and kept oscillating
+# by one score unit on tiny. Its output is also poorly determined by the few
+# hundred training alignments that 1% homologous DNA gives (last-train.rst,
+# Troubleshooting).
+# emax means the same as for tblastn: the expected number of chance alignments
+# for one protein against the whole target set. lastal -D takes the number of
+# query letters (here DNA target letters) per expected chance alignment against
+# the whole protein database, so the equivalent cutoff is
+# total target length / (emax * number of proteins).
+set -euo pipefail
+prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
+total=$(grep -v '^>' "$targets" | tr -d '\n' | wc -c)
+nprot=$(grep -c '^>' "$prepared/queries.fa")
+per_chance=$(awk -v t="$total" -v e="$emax" -v n="$nprot" \
+    'BEGIN { d = t / (e * n); if (d < 1) d = 1; printf "%.0f", d }')
+lastal -pBL62 -F15 -m100 -P "$cpus" -D "$per_chance" -K1 -fTAB \
+    "$prepared/db" "$targets" > "$out/hits.tab"
