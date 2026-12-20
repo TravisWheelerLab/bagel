@@ -15,7 +15,7 @@
   "lease_expires": "2026-12-20T12:30:30.748189036Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.574730504Z",
-  "updated_at": "2026-12-20T22:36:54.912680777Z",
+  "updated_at": "2026-12-20T22:42:43.903824188Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -57,6 +57,14 @@
       "at": "2026-12-20T22:36:54.912679214Z",
       "author": "Travis/b59b6023",
       "text": "Travis 2026-12-20: benchmark 1 has no frameshifts, and that is the default he wants. Confirmed for transmark01: the last transmark-create argument is the frameshift rate and was 0.0, transmark01.loc (frameshift locations) is empty, and all 28,431 positives have a length divisible by 3. That is why bath and bath-fs score the same. A frameshifted variant (BATH-paper's example uses 0.01) would be a separate benchmark; not requested.",
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "b3926e9a",
+      "at": "2026-12-20T22:42:43.903822803Z",
+      "author": "Travis/b59b6023",
+      "text": "Renamed 2026-12-20 at Travis's request: the full-size benchmark with frameshift rate 0.0 is now bench/full/transmark00.* (same files, .fa sha256 ffdcaec0...). The name transmark01 is reserved for a 1% frameshift rate and does not exist yet. Every earlier foam note that says transmark01 means this 0% benchmark. The old Tyr-bug benchmark moved to bench/superseded-tyr-bug. See bench/full/NAMING.txt.",
       "commit": "9a959b3",
       "branch": "dsl2-harness"
     }
