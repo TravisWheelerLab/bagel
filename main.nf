@@ -20,7 +20,7 @@ process PREPARE {
     """
     mkdir prepared
     ${tooldir}/version > ${tool}.version
-    /usr/bin/time -v -o ${tool}.prepare.time \\
+    bagel-time -o ${tool}.prepare.time \\
         ${tooldir}/prepare ${queries_aa} ${queries_dna} ${targets} prepared ${task.cpus}
     """
 }
@@ -39,7 +39,7 @@ process SEARCH {
     script:
     """
     mkdir searched
-    /usr/bin/time -v -o ${tool}.search.time \\
+    bagel-time -o ${tool}.search.time \\
         ${tooldir}/search ${prepared} ${targets} searched ${task.cpus} ${params.emax}
     """
 }

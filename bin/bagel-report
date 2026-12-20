@@ -6,41 +6,24 @@ Reads these files from one directory, where <tool> is the tool name:
   <tool>.summary.tsv    one header line and one data line, from bagel-score
   <tool>.curve.tsv      the curve from bagel-score
   <tool>.version        one line, the version string the tool reports
-  <tool>.prepare.time   output of `/usr/bin/time -v` for the prepare stage
-  <tool>.search.time    output of `/usr/bin/time -v` for the search stage
+  <tool>.prepare.time   output of bagel-time for the prepare stage
+  <tool>.search.time    output of bagel-time for the search stage
 
 Writes one row per tool to the results table and concatenates the curves.
-Peak memory is the "Maximum resident set size" that GNU time reports. For a
-stage that starts several processes, that is the largest single process, not
-the sum.
+<stage>_peak_mem_gb is the largest total memory (PSS) of all processes of the
+stage at one moment. <stage>_peak_single_process_gb is the largest single
+process.
 """
 
 import argparse
 import csv
-import re
 import sys
 from pathlib import Path
 
 
-def parse_wall_clock(text):
-    """Convert GNU time's h:mm:ss or m:ss.ss to seconds."""
-    seconds = 0.0
-    for part in text.split(":"):
-        seconds = seconds * 60 + float(part)
-    return seconds
-
-
 def read_time_file(path):
-    """Return wall seconds, CPU seconds and peak resident memory in GB."""
-    fields = {}
-    for line in path.read_text().splitlines():
-        match = re.match(r"\s*(.+?): (\S+)$", line)
-        if match:
-            fields[match.group(1)] = match.group(2)
-    wall = parse_wall_clock(fields["Elapsed (wall clock) time (h:mm:ss or m:ss)"])
-    cpu = float(fields["User time (seconds)"]) + float(fields["System time (seconds)"])
-    peak_gb = int(fields["Maximum resident set size (kbytes)"]) / 1024 / 1024
-    return wall, cpu, peak_gb
+    """Return the key and value pairs of a bagel-time file."""
+    return dict(line.split("\t", 1) for line in path.read_text().splitlines() if "\t" in line)
 
 
 def main():
@@ -64,10 +47,11 @@ def main():
         for stage in ("prepare", "search"):
             time_file = args.dir / f"{tool}.{stage}.time"
             if time_file.exists():
-                wall, cpu, peak_gb = read_time_file(time_file)
-                row[f"{stage}_wall_s"] = f"{wall:.2f}"
-                row[f"{stage}_cpu_s"] = f"{cpu:.2f}"
-                row[f"{stage}_peak_rss_gb"] = f"{peak_gb:.3f}"
+                fields = read_time_file(time_file)
+                row[f"{stage}_wall_s"] = fields["wall_s"]
+                row[f"{stage}_cpu_s"] = fields["cpu_s"]
+                row[f"{stage}_peak_mem_gb"] = fields["peak_total_gb"]
+                row[f"{stage}_peak_single_process_gb"] = fields["peak_single_process_gb"]
         rows.append(row)
 
     columns = []

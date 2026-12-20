@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Run a command and record wall time, CPU time and peak total memory.
+
+Usage: bagel-time -o OUT.time [--interval SECONDS] -- command [args...]
+
+The command runs in its own session. A sampler thread looks at every process
+in that session each interval and adds up their proportional set size (PSS),
+so pages shared between processes count once. The largest sum seen is the
+peak total memory. The peak of the largest single process comes from the
+rusage that wait4 returns.
+
+OUT.time holds one "key<TAB>value" line per field: wall_s, cpu_s, user_s,
+system_s, peak_total_gb, peak_single_process_gb, peak_processes, samples,
+interval_s, exit_status. GB means 2^30 bytes. The exit status is the status
+of the command, or 128 plus the signal number if a signal killed it.
+"""
+
+import argparse
+import os
+import signal
+import subprocess
+import sys
+import threading
+import time
+
+KB = 1024
+GB = 1024 ** 3
+
+
+def process_session(pid):
+    """Return the session id of a process, or None if it cannot be read."""
+    try:
+        with open(f"/proc/{pid}/stat") as handle:
+            text = handle.read()
+    except OSError:
+        return None
+    # The comm field can contain spaces and parentheses, so split after the
+    # last closing parenthesis. The fields after it start with the state, then
+    # ppid, pgrp and session.
+    try:
+        return int(text[text.rindex(")") + 2:].split()[3])
+    except (ValueError, IndexError):
+        return None
+
+
+def process_memory(pid):
+    """Return PSS in bytes, or VmRSS if smaps_rollup cannot be read."""
+    try:
+        with open(f"/proc/{pid}/smaps_rollup") as handle:
+            for line in handle:
+                if line.startswith("Pss:"):
+                    return int(line.split()[1]) * KB
+    except (OSError, ValueError):
+        pass
+    try:
+        with open(f"/proc/{pid}/status") as handle:
+            for line in handle:
+                if line.startswith("VmRSS:"):
+                    return int(line.split()[1]) * KB
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def sample(session):
+    """Return (total bytes, process count) for all processes in the session."""
+    total = 0
+    count = 0
+    for name in os.listdir("/proc"):
+        if not name.isdigit():
+            continue
+        if process_session(name) != session:
+            continue
+        memory = process_memory(name)
+        if memory is None:
+            continue
+        total += memory
+        count += 1
+    return total, count
+
+
+class Sampler(threading.Thread):
+    def __init__(self, session, interval):
+        super().__init__(daemon=True)
+        self.session = session
+        self.interval = interval
+        self.stop = threading.Event()
+        self.samples = 0
+        self.peak_bytes = 0
+        self.peak_processes = 0
+
+    def run(self):
+        start = time.monotonic()
+        while True:
+            try:
+                total, count = sample(self.session)
+            except OSError:
+                total, count = 0, 0
+            self.samples += 1
+            if total > self.peak_bytes:
+                self.peak_bytes = total
+                self.peak_processes = count
+            # Sample quickly for the first two seconds so short jobs get a
+            # few samples.
+            wait = min(self.interval, 0.1) if time.monotonic() - start < 2 else self.interval
+            if self.stop.wait(wait):
+                return
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("-o", "--output", required=True)
+    parser.add_argument("--interval", type=float, default=1.0)
+    parser.add_argument("command", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    command = args.command
+    if command and command[0] == "--":
+        command = command[1:]
+    if not command:
+        sys.exit("bagel-time: no command given")
+
+    start = time.monotonic()
+    try:
+        child = subprocess.Popen(command, start_new_session=True)
+    except OSError as error:
+        print(f"bagel-time: cannot run {command[0]}: {error}", file=sys.stderr)
+        sys.exit(127 if isinstance(error, FileNotFoundError) else 126)
+
+    def forward(signum, frame):
+        try:
+            os.killpg(child.pid, signum)
+        except OSError:
+            pass
+
+    signal.signal(signal.SIGTERM, forward)
+    signal.signal(signal.SIGINT, forward)
+
+    sampler = Sampler(child.pid, args.interval)
+    sampler.start()
+    # Python retries wait4 after a signal handler returns.
+    _, status, usage = os.wait4(child.pid, 0)
+    wall = time.monotonic() - start
+    sampler.stop.set()
+    sampler.join()
+    child.returncode = 0  # already reaped, stop Popen from waiting again
+
+    if os.WIFSIGNALED(status):
+        exit_status = 128 + os.WTERMSIG(status)
+    else:
+        exit_status = os.WEXITSTATUS(status)
+
+    # A job that ends before the sampler sees it at full size would otherwise
+    # report a total below its own largest process.
+    single_bytes = usage.ru_maxrss * KB
+    peak_bytes = max(sampler.peak_bytes, single_bytes)
+
+    fields = [
+        ("wall_s", f"{wall:.2f}"),
+        ("cpu_s", f"{usage.ru_utime + usage.ru_stime:.2f}"),
+        ("user_s", f"{usage.ru_utime:.2f}"),
+        ("system_s", f"{usage.ru_stime:.2f}"),
+        ("peak_total_gb", f"{peak_bytes / GB:.4f}"),
+        ("peak_single_process_gb", f"{single_bytes / GB:.4f}"),
+        ("peak_processes", str(sampler.peak_processes)),
+        ("samples", str(sampler.samples)),
+        ("interval_s", str(args.interval)),
+        ("exit_status", str(exit_status)),
+    ]
+    with open(args.output, "w") as handle:
+        for key, value in fields:
+            handle.write(f"{key}\t{value}\n")
+    sys.exit(exit_status)
+
+
+if __name__ == "__main__":
+    main()

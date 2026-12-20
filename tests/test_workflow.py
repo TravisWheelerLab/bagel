@@ -12,7 +12,9 @@ TOOLS = ["nhmmer", "hmmsearch-orfs"]
 COLUMNS = [
     "tool", "n_queries", "n_positives", "n_hits_kept", "n_tp", "n_fp",
     "n_ignored", "mer", "mer_fn", "mer_fp", "mer_evalue", "version",
-    "prepare_wall_s", "search_wall_s",
+    "prepare_wall_s", "prepare_cpu_s", "prepare_peak_mem_gb",
+    "prepare_peak_single_process_gb", "search_wall_s", "search_cpu_s",
+    "search_peak_mem_gb", "search_peak_single_process_gb",
 ]
 
 # The micro benchmark has 5 families and 25 positives. A run with HMMER 3.4

@@ -2,8 +2,7 @@
 # hmmsearch gains little beyond about 4 threads, so the query HMMs are dealt
 # into cpus/4 files and one 4-thread hmmsearch per file runs at the same time.
 # Every job searches the whole target set, so the E-values are the same as
-# from one job. /usr/bin/time reports the peak memory of the largest single
-# job, not the sum over jobs.
+# from one job.
 set -euo pipefail
 prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
 threads=4
