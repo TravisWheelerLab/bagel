@@ -18,7 +18,7 @@
   "lease_expires": "2026-12-20T13:12:48.059036745Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.725385884Z",
-  "updated_at": "2026-12-20T13:51:43.403804289Z",
+  "updated_at": "2026-12-20T18:00:17.420665646Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -44,6 +44,14 @@
       "at": "2026-12-20T13:51:43.40380331Z",
       "author": "Travis/b59b6023",
       "text": "LAST scaling measured on 2026-12-20: the full query set (31,004 proteins) against the 10 Mb tiny target took 55 s at `-m10` and 121 s at `-m100`, about the same as with 290 proteins. Search time does not grow with the number of query proteins, so the weeks estimate in the previous note was wrong.\n\nCPU time equalled wall time with `-P 8`: lastal used one thread, because it parallelises over the sequences it reads and the target was one sequence. The full benchmark has 10 target sequences, so it will use at most 10 threads. Report that next to its run time.\n\nLAST at `-m100` started at full size in `bench/full/run3`.",
+      "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "cec2c555",
+      "at": "2026-12-20T18:00:17.420664405Z",
+      "author": "Travis/b59b6023",
+      "text": "LAST and DIAMOND wrappers used an E-value limit far stricter than tblastn's. lastal -D was total DNA / emax, which allows emax chance alignments over the whole benchmark (LAST reported 35 false positives at full size, max E 8.3). DIAMOND's -e applies per DNA target sequence against all proteins. Both now scale emax by the number of proteins so it means chance alignments per protein, as for tblastn. Tiny: LAST 80.6% -> 83.2% at 1 FP/query (87.2% at 10); DIAMOND unchanged at 69.2% with 0 false positives, so its seeding is the limit. Full-size rerun is bench/full/run4.",
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     }
