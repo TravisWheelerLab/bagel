@@ -17,7 +17,7 @@
   "lease_expires": "2026-12-20T20:14:14.701365869Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.676294634Z",
-  "updated_at": "2026-12-20T21:29:51.360828015Z",
+  "updated_at": "2026-12-20T22:08:50.846473009Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -36,6 +36,14 @@
       "author": "Travis/b59b6023",
       "text": "Travis: hmmsearch does not scale past about 4 threads; skilled users split the job into 4-core jobs run side by side. Stopped the serial run at 14:28 MST during hmmsearch-orfs (1 h 24 min in). Both hmmsearch wrappers now deal the query HMMs into cpus/4 files and run one 4-thread hmmsearch per file at once. Hits on tiny are byte-identical after sorting. Peak RSS from /usr/bin/time is now the largest single job, not the sum. Restarted bench/full/final with -resume at about 14:35 MST.",
       "commit": "f6bfac4",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "2685d44d",
+      "at": "2026-12-20T22:08:50.846472182Z",
+      "author": "Travis/b59b6023",
+      "text": "Travis 2026-12-20: BATH is fine at 32 threads; split nhmmer if it scales poorly; try tblastn at 8; peak memory must be the total over all running processes. Scaling test on the 1 Gb target (bench/scaling): nhmmer, 100 profiles: 1x32 threads 310 s, 4x8 249 s, 8x4 272 s. tblastn, 2,067 queries: 1x32 333 s, 4x8 171 s, 8x4 137 s. Hits identical in every case. Wrappers now run nhmmer as cpus/8 jobs of 8 threads and tblastn as cpus/4 jobs of 4 threads. bin/bagel-time replaces /usr/bin/time and records peak summed PSS over the stage's session. Serial run restarted as bench/full/final2 (final is abandoned). gkrause had a 24-core job running at the start.",
+      "commit": "ffd32e8",
       "branch": "dsl2-harness"
     }
   ],
