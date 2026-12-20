@@ -15,11 +15,20 @@
   "lease_expires": "2026-12-20T12:32:54.534016353Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.650948221Z",
-  "updated_at": "2026-12-20T12:17:54.534016353Z",
+  "updated_at": "2026-12-20T12:20:23.315063437Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "e01339a2",
+      "at": "2026-12-20T12:20:23.315060307Z",
+      "author": "Travis/b59b6023",
+      "text": "`main.nf`, `nextflow.config`, `bin/bagel-report` and wrappers for `nhmmer`, `hmmsearch-orfs` and `mmseqs-profile` are on branch `dsl2-harness`, not yet committed.\n\nTool contract as implemented, one directory per tool under `tools/`:\n\n- `version` prints the version string.\n- `prepare <queries_aa.sto> <queries_dna.sto> <targets.fa> <outdir> <cpus>`\n- `search <prepared_dir> <targets.fa> <outdir> <cpus> <emax>`\n- `normalize <search_dir>` prints tab-separated `evalue bits from to target query_family`, with `from > to` on the reverse strand.\n\nThe workflow wraps `prepare` and `search` in `/usr/bin/time -v`, so wall time, CPU time and peak memory are in `results.tsv` already. The local executor is capped at `--cpus`, so timed stages run one at a time.\n\nRan end to end on the tiny benchmark on 2026-12-20 with Nextflow 25.10.4: `nextflow run main.nf --benchmark <dir>/tiny --tools nhmmer,hmmsearch-orfs,mmseqs-profile --cpus 16`.\n\nNot done: an Apptainer profile with one image per tool, and the docs still describe the old Docker contract.",
+      "commit": "0e59e77",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
