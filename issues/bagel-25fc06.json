@@ -15,11 +15,20 @@
   "lease_expires": "2026-12-20T12:35:23.262302601Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.70266529Z",
-  "updated_at": "2026-12-20T12:20:23.262302601Z",
+  "updated_at": "2026-12-20T12:20:23.288871426Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "7024f5a3",
+      "at": "2026-12-20T12:20:23.28886839Z",
+      "author": "Travis/b59b6023",
+      "text": "`bin/bagel-score` and `tests/test_score.py` are written on branch `dsl2-harness`, not yet committed. 13 tests pass.\n\nOn the tiny nhmmer fixture the scorer reproduces the reference: the same matched positive and strand for all 246 hits, MER 77 with 69 missed and 8 false as in `transmark-mer.pl`, and the `transmark-rocplot -n` curve at each of its 23 grid points when hits are ranked in the reference order. Run through the workflow, MER also matches the Perl result for hmmsearch on ORFs (43) and MMseqs2 (90).\n\nChoices that differ from the reference scripts:\n\n- Ties in E-value are broken by higher bit score. The reference `sort -g` compares the rest of the line as text. On the fixture this moves one curve point by one positive (1/273) and leaves MER unchanged.\n- No default E-value cutoff. `transmark-mer.pl` drops hits above 100000.\n- When a hit overlaps several positives, the scorer takes the one with the largest overlap. The reference takes the last in start order. The fixture has no such case.\n- FP per query divides by the number of families in `.tbl`. `mer_to_roc.py` divides by the families that appear in the `.mer` file.\n\nProblems found in the reference scripts while porting, none of which change the fixture result:\n\n- `transmark-rocplot.c:587` initialises MER from the first hit, so MER is npos+1 when the best hit is a false positive.\n- `transmark-rocplot.c:565-583` can leave `tp[0]` unset when a false positive comes before any true positive.\n- `transmark-idpositives.py:133-136` keys positives by start, so two positives with the same start in one target collapse to one.\n- `transmark-mer.pl:149` puts the family name into a regex unescaped.\n\nThese are worth passing to Genevieve Krause.",
+      "commit": "0e59e77",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
