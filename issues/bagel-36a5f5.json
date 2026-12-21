@@ -17,7 +17,7 @@
   "lease_expires": "2026-12-21T10:38:25.27561795Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.802119755Z",
-  "updated_at": "2026-12-21T20:56:50.57534038Z",
+  "updated_at": "2026-12-21T23:17:21.139341491Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -51,6 +51,14 @@
       "at": "2026-12-21T20:56:50.575338518Z",
       "author": "Travis/b59b6023",
       "text": "Why hmmsearch-pyrodigal finds a larger fraction at 600 nt (53.1%) than on the uncut target (46.8%): pyrodigal -p meta lets a gene run off the end of a sequence. Uncut target: 467,306 predicted genes, all but 2 complete (start and stop codon needed). 600-nt pieces: 1,002,183 predictions, 89% partial. 150-nt pieces: 2,586,047 predictions, 99.99% partial, 61% open at both ends. So on short pieces Pyrodigal predicts 2 to 5 times as many genes and a planted domain needs only an open frame, which is close to a six-frame translation. Counts are from prepared/genes.gff in each run's work directory.",
+      "commit": "b71526a",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "2ff70e68",
+      "at": "2026-12-21T23:17:21.139339488Z",
+      "author": "Travis/b59b6023",
+      "text": "300-nt run finished 2026-12-21 16:15 MST (bench/cut/full/run300). 61,666 fragments. Fraction found at 1 / 10 false positives per query: bath 55.8% / 59.7%; hmmsearch-orfs 55.3% / 59.2%; bath-fpw 49.5% / 53.9%; hmmsearch-pyrodigal 49.2% / 51.6%; diamond-blastx 49.2% / 53.5%; tblastn 47.1% / 51.0%; mmseqs-profile 46.6% / 47.4%; last 46.0% / 49.2%; mmseqs-fpw 44.6% / 47.4%; nhmmer 39.5% / 43.1%. 1,200 nt started 16:16 MST with nothing else of ours running.",
       "commit": "b71526a",
       "branch": "dsl2-harness"
     }
