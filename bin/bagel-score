@@ -25,6 +25,7 @@ Outputs are P.annotated.tsv, P.curve.tsv and P.summary.tsv.
 
 import argparse
 import sys
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 
 OVERLAP_THRESHOLD = 0.5
@@ -97,31 +98,61 @@ def read_hits(path, max_evalue=None):
 
 
 def remove_redundant(sorted_hits):
-    """Keep a hit unless it overlaps a better kept hit in its group."""
-    kept_by_group = defaultdict(list)
+    """Keep a hit unless it overlaps a better kept hit in its group.
+
+    Each group keeps its hits sorted by start. A kept hit can overlap a new
+    hit only if it starts no later than the new hit ends and no earlier than
+    the group's longest kept hit could reach back from the new hit's start,
+    so only that slice of the group is compared.
+    """
+    starts_by_group = defaultdict(list)
+    hits_by_group = defaultdict(list)
+    longest_by_group = defaultdict(int)
     kept = []
     for hit in sorted_hits:
-        group = kept_by_group[(hit.family, hit.target, hit.strand)]
+        key = (hit.family, hit.target, hit.strand)
+        starts, group = starts_by_group[key], hits_by_group[key]
+        first = bisect_left(starts, hit.lo - longest_by_group[key] + 1)
+        last = bisect_right(starts, hit.hi)
         if any(overlap_fraction(hit.lo, hit.hi, k.lo, k.hi) > OVERLAP_THRESHOLD
-               for k in group):
+               for k in group[first:last]):
             continue
-        group.append(hit)
+        at = bisect_right(starts, hit.lo)
+        starts.insert(at, hit.lo)
+        group.insert(at, hit)
+        longest_by_group[key] = max(longest_by_group[key], hit.hi - hit.lo + 1)
         kept.append(hit)
     return kept
 
 
 def classify(kept, positives):
-    """Set matched, relation and cls on each kept hit, in rank order."""
+    """Set matched, relation and cls on each kept hit, in rank order.
+
+    The positives of each target are sorted by start, and only those that can
+    overlap the hit are compared. Among positives with the same overlap
+    fraction the one listed last in the positives file wins.
+    """
     by_target = defaultdict(list)
-    for pos in positives:
-        by_target[pos.target].append(pos)
+    for order, pos in enumerate(positives):
+        by_target[pos.target].append((pos.lo, order, pos))
+    starts_by_target, longest_by_target = {}, {}
+    for target, entries in by_target.items():
+        entries.sort(key=lambda e: e[0])
+        starts_by_target[target] = [e[0] for e in entries]
+        longest_by_target[target] = max(e[2].hi - e[2].lo + 1 for e in entries)
     found = set()
     for hit in kept:
-        best, best_frac = None, 0.0
-        for pos in by_target.get(hit.target, ()):
-            frac = overlap_fraction(hit.lo, hit.hi, pos.lo, pos.hi)
-            if frac > OVERLAP_THRESHOLD and frac >= best_frac:
-                best, best_frac = pos, frac
+        best, best_frac, best_order = None, 0.0, -1
+        starts = starts_by_target.get(hit.target)
+        if starts:
+            entries = by_target[hit.target]
+            first = bisect_left(starts, hit.lo - longest_by_target[hit.target] + 1)
+            last = bisect_right(starts, hit.hi)
+            for _, order, pos in entries[first:last]:
+                frac = overlap_fraction(hit.lo, hit.hi, pos.lo, pos.hi)
+                if frac > OVERLAP_THRESHOLD and (
+                        frac > best_frac or (frac == best_frac and order > best_order)):
+                    best, best_frac, best_order = pos, frac, order
         if best is None:
             hit.cls = "FP"
             continue

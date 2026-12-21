@@ -203,3 +203,54 @@ def test_sensitivity_and_mer_small(tmp_path):
     assert bs.sensitivity_at(r["curve"], 0.5, 2) == 1.0    # last point at or below 0.5 is after the later TP
     assert bs.sensitivity_at(r["curve"], 10, 2) == 1.0     # fewer FPs than allowed
     assert bs.minimum_error_rate(r["kept"], 2)[:3] == (1, 1, 0)
+
+
+def brute_force_remove_redundant(sorted_hits):
+    """The rule as first written: compare each hit with every kept hit."""
+    kept = []
+    for hit in sorted_hits:
+        if any(k.family == hit.family and k.target == hit.target and k.strand == hit.strand
+               and bs.overlap_fraction(hit.lo, hit.hi, k.lo, k.hi) > bs.OVERLAP_THRESHOLD
+               for k in kept):
+            continue
+        kept.append(hit)
+    return kept
+
+
+def brute_force_match(hit, positives):
+    """The rule as first written: compare the hit with every positive."""
+    best, best_frac = None, 0.0
+    for pos in positives:
+        if pos.target != hit.target:
+            continue
+        frac = bs.overlap_fraction(hit.lo, hit.hi, pos.lo, pos.hi)
+        if frac > bs.OVERLAP_THRESHOLD and frac >= best_frac:
+            best, best_frac = pos, frac
+    return "-" if best is None else best.name
+
+
+def test_sorted_lookups_match_brute_force():
+    """Random crowded hits and overlapping positives of mixed lengths."""
+    import random
+    rng = random.Random(7)
+    positives = []
+    for i in range(60):
+        lo = rng.randrange(1, 3000)
+        hi = lo + rng.choice([20, 90, 400, 1500])
+        start, end = (lo, hi) if rng.random() < 0.5 else (hi, lo)
+        positives.append(bs.Positive("fam%d/%d" % (i % 3, i), "t%d" % (i % 2), start, end))
+    hits = []
+    for i in range(1500):
+        lo = rng.randrange(1, 4500)
+        hi = lo + rng.choice([5, 30, 120, 600, 2500])
+        start, end = (lo, hi) if rng.random() < 0.5 else (hi, lo)
+        hits.append(bs.Hit([str(rng.choice([1e-9, 1e-3, 0.5, 3.0])), str(rng.randrange(10, 99)),
+                            str(start), str(end), "t%d" % rng.randrange(2),
+                            "fam%d" % rng.randrange(3)]))
+    hits.sort(key=bs.Hit.sort_key)
+    kept = bs.remove_redundant(hits)
+    assert kept == brute_force_remove_redundant(hits)
+    assert 100 < len(kept) < len(hits)
+    bs.classify(kept, positives)
+    assert [h.matched for h in kept] == [brute_force_match(h, positives) for h in kept]
+    assert {"TP", "FP", "IGNORE"} == {h.cls for h in kept}
