@@ -6,8 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BAGEL_TIME = str(ROOT / "bin" / "bagel-time")
 
-# Allocate about 100 MB of non-zero bytes so the pages are resident, then wait.
-HOLD = "b = bytearray(b'x' * 100_000_000); import time; time.sleep(2)"
+# Allocate about 100 MB and write to every page so the pages are resident, then
+# wait. Building the buffer from a bytes object would hold two copies for a
+# moment, and the process's own peak would then be 200 MB.
+HOLD = ("b = bytearray(100_000_000); b[::4096] = b'x' * len(b[::4096]); "
+        "import time; time.sleep(2)")
 
 
 def run_timed(tmp_path, command, interval="0.1"):
