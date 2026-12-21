@@ -17,11 +17,20 @@
   "lease_expires": "2026-12-21T10:38:25.27561795Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.802119755Z",
-  "updated_at": "2026-12-21T10:23:25.27561795Z",
+  "updated_at": "2026-12-21T10:23:25.300551929Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "8dfdcdf6",
+      "at": "2026-12-21T10:23:25.300551192Z",
+      "author": "Travis/b59b6023",
+      "text": "Design agreed with Travis 2026-12-21: cut the transmark00 targets into consecutive pieces of 150, 300, 600 and 1,200 nt and keep every piece, so background and decoys stay in proportion. This replaces the window-per-positive design in the body. New script bin/bagel-cut-benchmark (uncommitted, with tests/test_cut.py) writes the pieces, a .pos with one fragment per piece a positive touches, and a .frag.tsv that maps fragments to positives. Fragments under 30 nt are left out of .pos. Fragments kept: 95,038 at 150 nt (0.8% are whole positives), 61,666 at 300 (7%), 45,016 at 600 (26%), 36,720 at 1,200 (52%). Benchmarks are in bench/cut/full. Runs started 03:22 MST, two lengths at a time (150 and 300 first), 32 cores each, ten tools: the eight reported ones plus mmseqs-fpw and bath-fpw. Travis said to leave hmmsearch-orfs-fpw out of this test. These runs overlap each other and the phmmer run in bench/full/fpw/hmmsearch, so none of their wall times are clean.",
+      "commit": "c80fd58",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "0e59e77",
