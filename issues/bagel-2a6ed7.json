@@ -3,7 +3,7 @@
   "title": "Family-pairwise variants of mmseqs, hmmsearch on ORFs and BATH",
   "body": "Travis asked on 2026-12-20 for mmseqs-fpw, hmmsearch-orfs-fpw and bath-fpw: every training sequence is a query and the scorer keeps the best hit per family, as tblastn, last and diamond-blastx already do. transmark00 has 31,004 training sequences against 1,500 profiles. The wrappers are in tools/, uncommitted. hmmsearch-orfs-fpw runs phmmer in 4-thread jobs; bath-fpw builds one single-sequence profile per training sequence with bathbuild. On the tiny benchmark all three run and score. Full-size runs started 21:42 MST in bench/full/fpw (quick/ for mmseqs and BATH, then hmmsearch/). I estimate 10 to 13 hours for phmmer at 32 cores, from the 22-fold CPU ratio on tiny. Still to do: normalize test fixtures, README and docs rows, commit.",
   "type": "task",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 1,
   "labels": [
     "wrappers"
@@ -12,13 +12,13 @@
   "blocked_by": [],
   "related": [],
   "assignee": "Travis/b59b6023",
-  "lease_expires": "2026-12-21T04:58:04.270555399Z",
+  "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-21T04:43:04.246322588Z",
-  "updated_at": "2026-12-21T23:17:21.086207612Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-21T23:17:21.113066504Z",
+  "closed_at": "2026-12-21T23:17:21.113066504Z",
+  "close_reason": "All three family-pairwise variants ran on transmark00. Each found fewer positives at 1 false positive per query than its profile version: bath-fpw 74.6% against 80.2%, hmmsearch-orfs-fpw 72.9% against 78.0%, mmseqs-fpw 64.1% against 66.4%. Each also took longer: 21 times for BATH and for hmmsearch, 3 times for MMseqs2.",
+  "resolution": "done",
   "notes": [
     {
       "id": "9f97f145",
@@ -42,6 +42,9 @@
       "commit": "1280610",
       "branch": "dsl2-harness"
     },
-    "closed": null
+    "closed": {
+      "commit": "b71526a",
+      "branch": "dsl2-harness"
+    }
   }
 }
