@@ -3,7 +3,7 @@
   "title": "Test pyrodigal in place of esl-translate for ORF-based tools",
   "body": "Travis asked for this on 2026-12-20. Add a second hmmsearch wrapper that gets its protein targets from pyrodigal, and compare it with the `esl-translate` wrapper on the same benchmark.\n\nThe transmark targets are simulated background with planted domains, not whole genes with start codons and ribosome binding sites. Pyrodigal may call few of the planted domains for that reason. Report the fraction of positives that fall inside a predicted gene, alongside the search results.",
   "type": "feature",
-  "status": "open",
+  "status": "closed",
   "priority": 1,
   "labels": [
     "tools"
@@ -15,10 +15,10 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:37:55.105938775Z",
-  "updated_at": "2026-12-20T19:53:57.665335611Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-21T01:28:39.482775295Z",
+  "closed_at": "2026-12-21T01:28:39.482775295Z",
+  "close_reason": "Done for hmmsearch: 46.8% of positives found at 1 false positive per query with pyrodigal genes, 78.0% with esl-translate ORFs. Pyrodigal's genes cover 60.6% of the positives.",
+  "resolution": "done",
   "notes": [
     {
       "id": "4f668c07",
@@ -50,6 +50,9 @@
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     },
-    "closed": null
+    "closed": {
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    }
   }
 }
