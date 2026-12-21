@@ -15,7 +15,8 @@ scratch directory with the same seed files and Pfam-derived inputs as the
         ~/bin ~/src/hmmer-3.4/easel/miniapps \
         refs/BATH-paper/transmark/transmark3-bg.hmm 0.0
 
-`-E` has to be at most `--maxtest`, so it is 5 here. Of the generator's
+The last argument, `0.0`, is the frameshift rate, so the planted sequences
+have no frameshifts. `-E` has to be at most `--maxtest`, so it is 5 here. Of the generator's
 output files only `micro.AA.msa`, `micro.DNA.msa`, `micro.fa`, `micro.pos` and
 `micro.tbl` are kept, because those are the files `main.nf` reads. `.loc`,
 `.pfa` and `.ppos` were left out.

@@ -55,3 +55,11 @@ the five files, along with others the workflow does not read (``.loc``,
 that made the micro benchmark: 5 families, 25 positives (10 on the reverse
 strand), and one target sequence of 311850 bp. It lists the seed files and
 inputs the command needs.
+
+The last argument of ``transmark-create`` is the frameshift rate, the rate at
+which it places insertions and deletions in the planted sequences. The
+benchmarks used with BAGEL so far, including the micro benchmark, set it to
+``0.0``, so their planted sequences have no frameshifts. A benchmark made with
+a rate above zero tests whether a tool can align across frameshifts, which is
+what the ``bath-fs`` wrapper and the ``-F15`` options of ``last`` and
+``diamond-blastx`` are for.
