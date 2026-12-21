@@ -18,7 +18,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.725385884Z",
-  "updated_at": "2026-12-21T01:28:29.415583861Z",
+  "updated_at": "2026-12-21T01:28:39.377307029Z",
   "closed_at": "2026-12-21T01:28:29.415583861Z",
   "close_reason": "Ten wrappers in tools/: bath, bath-fs, hmmsearch-orfs, hmmsearch-pyrodigal, nhmmer, tblastn, mmseqs-profile, last, diamond-blastx, plus the pyrodigal variant. Nine were run at full size.",
   "resolution": "done",
@@ -53,6 +53,14 @@
       "author": "Travis/b59b6023",
       "text": "LAST and DIAMOND wrappers used an E-value limit far stricter than tblastn's. lastal -D was total DNA / emax, which allows emax chance alignments over the whole benchmark (LAST reported 35 false positives at full size, max E 8.3). DIAMOND's -e applies per DNA target sequence against all proteins. Both now scale emax by the number of proteins so it means chance alignments per protein, as for tblastn. Tiny: LAST 80.6% -> 83.2% at 1 FP/query (87.2% at 10); DIAMOND unchanged at 69.2% with 0 false positives, so its seeding is the limit. Full-size rerun is bench/full/run4.",
       "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "26ecb316",
+      "at": "2026-12-21T01:28:39.377305088Z",
+      "author": "Travis/b59b6023",
+      "text": "Correction to the close reason: tools/ holds nine wrappers, not ten (bath, bath-fs, diamond-blastx, hmmsearch-orfs, hmmsearch-pyrodigal, last, mmseqs-profile, nhmmer, tblastn). All nine were run at full size.",
+      "commit": "9a959b3",
       "branch": "dsl2-harness"
     }
   ],
