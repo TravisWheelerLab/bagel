@@ -63,3 +63,28 @@ benchmarks used with BAGEL so far, including the micro benchmark, set it to
 a rate above zero tests whether a tool can align across frameshifts, which is
 what the ``bath-fs`` wrapper and the ``-F15`` options of ``last`` and
 ``diamond-blastx`` are for.
+
+Cutting a benchmark into short pieces
+-------------------------------------
+
+``bin/bagel-cut-benchmark`` takes an existing benchmark and makes a benchmark
+of truncated domains from it::
+
+    bin/bagel-cut-benchmark --in-prefix bench/transmark00 \
+        --out-prefix bench/transmark00-cut300 --length 300
+
+It cuts every target sequence into consecutive pieces of ``--length``
+nucleotides and keeps every piece, so the background and the decoys are all
+still there. The last piece of a sequence can be shorter. Pieces are named
+``<target>_p<number>``.
+
+A positive that a cut falls inside becomes one fragment on each piece it
+touches. The new ``.pos`` file lists each fragment as a positive, in the
+coordinates of its piece, under the name of the original positive with
+``.<k>`` appended. Fragments shorter than ``--min-fragment`` nucleotides (30
+by default) are left out, so a hit to one of them counts as a false positive.
+``<out>.frag.tsv`` lists every fragment with its length and the length of the
+positive it came from.
+
+The query files are copied unchanged, and ``main.nf`` runs the result like any
+other benchmark.

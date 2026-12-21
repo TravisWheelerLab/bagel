@@ -54,6 +54,10 @@ sequence and adds decoy open reading frames made from shuffled proteins.
 | `<prefix>.pos` | one line per planted sequence: `<family>/<n> <target> <source> <start> <end>`. Coordinates are 1-based, and a start greater than the end means the reverse strand. |
 | `<prefix>.tbl` | one line per query family |
 
+`bin/bagel-cut-benchmark` cuts the targets of a benchmark into pieces of one
+length, to test tools on truncated domains. `docs/benchmarks.rst` describes
+its output.
+
 ## Output
 
 `results.tsv` has one row per tool. Its columns are:
@@ -159,8 +163,8 @@ sequence against all the target DNA. Some tools compute E-values over a differen
 
     uv run --no-project --with pytest pytest tests
 
-The tests cover the scorer, each wrapper's `normalize`, and one run of the
-workflow on the micro benchmark. The workflow test is skipped when Nextflow or
+The tests cover the scorer, the timing and cutting scripts, each wrapper's
+`normalize`, and one run of the workflow on the micro benchmark. The workflow test is skipped when Nextflow or
 HMMER is not installed.
 
 ## History

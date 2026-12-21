@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Cut the targets of a benchmark into pieces of one fixed length.
+
+Every target sequence is cut into consecutive pieces of --length nucleotides
+(the last piece of a sequence may be shorter), and every piece is kept. A
+planted positive that a cut falls inside becomes one fragment per piece. The
+result is a benchmark of truncated domains with the same queries, background
+and decoys as the input, which main.nf runs like any other.
+
+Reads  IN.fa, IN.pos, IN.tbl, IN.AA.msa and IN.DNA.msa.
+Writes OUT.fa, OUT.pos, OUT.tbl, OUT.AA.msa, OUT.DNA.msa and OUT.frag.tsv.
+
+Pieces are named <target>_p<number>, numbered from 1 within each target.
+A fragment keeps the positive's name with ".<k>" appended, where k counts the
+positive's fragments from its lower coordinate, so the family (the part before
+the last "/") is unchanged. Fragments shorter than --min-fragment nucleotides
+are left out of OUT.pos. OUT.frag.tsv lists every fragment, kept or not.
+"""
+
+import argparse
+import shutil
+import sys
+
+LINE_WIDTH = 60
+
+
+def read_fasta(path):
+    """Yield (name, sequence) for each record."""
+    name, chunks = None, []
+    with open(path) as handle:
+        for line in handle:
+            if line.startswith(">"):
+                if name is not None:
+                    yield name, "".join(chunks)
+                name, chunks = line[1:].split()[0], []
+            else:
+                chunks.append(line.strip())
+    if name is not None:
+        yield name, "".join(chunks)
+
+
+def read_positives(path):
+    """Return {target: [(name, source, start, end), ...]} in file order."""
+    by_target = {}
+    with open(path) as handle:
+        for line in handle:
+            if not line.strip() or line.startswith("#"):
+                continue
+            name, target, source, start, end = line.split()[:5]
+            by_target.setdefault(target, []).append((name, source, int(start), int(end)))
+    return by_target
+
+
+def piece_name(target, number):
+    return "%s_p%07d" % (target, number)
+
+
+def fragments(start, end, length):
+    """Split a positive at the piece boundaries.
+
+    Returns (piece number, start in piece, end in piece, fragment length) for
+    each piece the positive touches, from its lower coordinate up. Coordinates
+    are 1-based, and start > end on the reverse strand, as in the input.
+    """
+    lo, hi = min(start, end), max(start, end)
+    out = []
+    for number in range((lo - 1) // length + 1, (hi - 1) // length + 2):
+        offset = (number - 1) * length
+        frag_lo = max(lo, offset + 1) - offset
+        frag_hi = min(hi, offset + length) - offset
+        if start <= end:
+            out.append((number, frag_lo, frag_hi, frag_hi - frag_lo + 1))
+        else:
+            out.append((number, frag_hi, frag_lo, frag_hi - frag_lo + 1))
+    return out
+
+
+def cut(in_prefix, out_prefix, length, min_fragment):
+    positives = read_positives(in_prefix + ".pos")
+    seen_targets = set()
+    n_pieces = n_kept = n_dropped = 0
+    with open(out_prefix + ".fa", "w") as fa, \
+            open(out_prefix + ".pos", "w") as pos, \
+            open(out_prefix + ".frag.tsv", "w") as frag:
+        frag.write("fragment\tpositive\tpiece\tstart\tend\tfragment_nt\tpositive_nt\tkept\n")
+        for target, seq in read_fasta(in_prefix + ".fa"):
+            seen_targets.add(target)
+            for number, offset in enumerate(range(0, len(seq), length), start=1):
+                piece = seq[offset:offset + length]
+                fa.write(">%s\n" % piece_name(target, number))
+                for i in range(0, len(piece), LINE_WIDTH):
+                    fa.write(piece[i:i + LINE_WIDTH] + "\n")
+                n_pieces += 1
+            for name, source, start, end in positives.get(target, ()):
+                if max(start, end) > len(seq):
+                    sys.exit("%s ends beyond the end of %s" % (name, target))
+                full = abs(end - start) + 1
+                for k, (number, f_start, f_end, f_len) in enumerate(
+                        fragments(start, end, length), start=1):
+                    kept = f_len >= min_fragment
+                    frag_name = "%s.%d" % (name, k)
+                    frag.write("%s\t%s\t%s\t%d\t%d\t%d\t%d\t%s\n" % (
+                        frag_name, name, piece_name(target, number), f_start, f_end,
+                        f_len, full, "yes" if kept else "no"))
+                    if kept:
+                        pos.write("%-35s %-22s %-35s %8d %8d\n" % (
+                            frag_name, piece_name(target, number), source, f_start, f_end))
+                        n_kept += 1
+                    else:
+                        n_dropped += 1
+    missing = set(positives) - seen_targets
+    if missing:
+        sys.exit("targets in .pos but not in .fa: " + ", ".join(sorted(missing)))
+    for suffix in (".tbl", ".AA.msa", ".DNA.msa"):
+        shutil.copyfile(in_prefix + suffix, out_prefix + suffix)
+    return n_pieces, n_kept, n_dropped
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--in-prefix", required=True, help="input benchmark, without suffix")
+    ap.add_argument("--out-prefix", required=True, help="output benchmark, without suffix")
+    ap.add_argument("--length", type=int, required=True, help="piece length in nucleotides")
+    ap.add_argument("--min-fragment", type=int, default=30,
+                    help="leave fragments shorter than this out of OUT.pos [30]")
+    a = ap.parse_args(argv)
+    if a.length < 1 or a.min_fragment < 1:
+        ap.error("--length and --min-fragment must be at least 1")
+    n_pieces, n_kept, n_dropped = cut(a.in_prefix, a.out_prefix, a.length, a.min_fragment)
+    print("%d pieces, %d fragments in %s.pos, %d shorter than %d nt left out" % (
+        n_pieces, n_kept, a.out_prefix, n_dropped, a.min_fragment))
+
+
+if __name__ == "__main__":
+    main()
