@@ -17,7 +17,7 @@
   "lease_expires": "2026-12-21T10:38:25.27561795Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.802119755Z",
-  "updated_at": "2026-12-21T10:23:25.300551929Z",
+  "updated_at": "2026-12-21T14:50:47.800045627Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -28,6 +28,14 @@
       "author": "Travis/b59b6023",
       "text": "Design agreed with Travis 2026-12-21: cut the transmark00 targets into consecutive pieces of 150, 300, 600 and 1,200 nt and keep every piece, so background and decoys stay in proportion. This replaces the window-per-positive design in the body. New script bin/bagel-cut-benchmark (uncommitted, with tests/test_cut.py) writes the pieces, a .pos with one fragment per piece a positive touches, and a .frag.tsv that maps fragments to positives. Fragments under 30 nt are left out of .pos. Fragments kept: 95,038 at 150 nt (0.8% are whole positives), 61,666 at 300 (7%), 45,016 at 600 (26%), 36,720 at 1,200 (52%). Benchmarks are in bench/cut/full. Runs started 03:22 MST, two lengths at a time (150 and 300 first), 32 cores each, ten tools: the eight reported ones plus mmseqs-fpw and bath-fpw. Travis said to leave hmmsearch-orfs-fpw out of this test. These runs overlap each other and the phmmer run in bench/full/fpw/hmmsearch, so none of their wall times are clean.",
       "commit": "c80fd58",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "ce17bd90",
+      "at": "2026-12-21T14:50:47.800044552Z",
+      "author": "Travis/b59b6023",
+      "text": "150-nt cut finished 07:50 MST 2026-12-21 (bench/cut/full/run150/results/results.tsv; 95,038 fragments). Fraction found at 1 and at 10 false positives per query: hmmsearch-orfs 42.7% / 47.4%; bath 42.0% / 46.7%; hmmsearch-pyrodigal 40.4% / 44.1%; diamond-blastx 37.7% / 42.3%; bath-fpw 36.2% / 41.1%; mmseqs-profile 35.5% / 35.8%; tblastn 35.3% / 39.8%; last 35.3% / 38.9%; mmseqs-fpw 34.0% / 37.1%; nhmmer 30.4% / 34.1%. Wall times overlapped the phmmer run. 600 nt started next; 300 and 1,200 nt are queued behind it (queue-after-A.sh). Travis agreed on 2026-12-21 to run one benchmark 2 length alongside phmmer.",
+      "commit": "b71526a",
       "branch": "dsl2-harness"
     }
   ],
