@@ -18,7 +18,7 @@
   "lease_expires": "2026-12-20T18:08:24.897841108Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.873816489Z",
-  "updated_at": "2026-12-20T18:00:17.442912869Z",
+  "updated_at": "2026-12-21T01:28:39.559993986Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -29,6 +29,14 @@
       "author": "Travis/b59b6023",
       "text": "Sub-agent added tests/fixtures/micro (5 families, 25 positives, 312 kb target, 360 kB), tests/test_workflow.py (nhmmer + hmmsearch-orfs through Nextflow, about 4 s), tests/test_normalize.py (all 9 wrappers; ORF, pyrodigal and LAST coordinates checked by translating the DNA) and a uv-based ci.yml that builds HMMER 3.4 from source. 35 tests pass locally. ci.yml has never run on GitHub. Run pytest with 'uv run --no-project' or uv writes uv.lock from the old pyproject.toml.",
       "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "a7166f86",
+      "at": "2026-12-21T01:28:39.559993134Z",
+      "author": "Travis/b59b6023",
+      "text": "Tests pass locally (40 passed). .github/workflows/ci.yml has never run on GitHub; left open until it has.",
+      "commit": "9a959b3",
       "branch": "dsl2-harness"
     }
   ],
