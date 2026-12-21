@@ -3,7 +3,7 @@
   "title": "Plot fraction of positives found against false positives per query",
   "body": "Section 5.3 will show one figure for benchmark 1. Add a script that reads curves.tsv from one or more runs and draws one line per tool, with false positives per query on a log axis.",
   "type": "task",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 2,
   "labels": [
     "harness"
@@ -12,13 +12,13 @@
   "blocked_by": [],
   "related": [],
   "assignee": "Travis/b59b6023",
-  "lease_expires": "2026-12-20T18:09:29.945304729Z",
+  "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T17:54:11.402011721Z",
-  "updated_at": "2026-12-20T18:00:17.465518429Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-21T01:28:39.507884535Z",
+  "closed_at": "2026-12-21T01:28:39.507884535Z",
+  "close_reason": "bin/bagel-plot draws the curves; bench/full/figures/transmark00-curves.{pdf,png} is drawn from the serial run's curves.tsv.",
+  "resolution": "done",
   "notes": [
     {
       "id": "440b3d0c",
@@ -34,6 +34,9 @@
       "commit": "420f9a8",
       "branch": "dsl2-harness"
     },
-    "closed": null
+    "closed": {
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    }
   }
 }
