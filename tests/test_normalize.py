@@ -3,7 +3,7 @@
 Each fixture under tests/fixtures/normalize/<tool>/ holds a few lines of real
 output from that tool, taken from a run on tests/fixtures/micro. The expected
 rows were worked out by hand from the raw columns. For the tools that convert
-protein coordinates to nucleotides (hmmsearch-orfs, hmmsearch-pyrodigal, last)
+protein coordinates to nucleotides (hmmsearch-orfs, hmmsearch-orfs-fpw, hmmsearch-pyrodigal, last)
 a second test extracts the target DNA at the reported coordinates, translates
 it with the standard genetic code, and compares the result to the protein
 segment that the tool aligned.
@@ -35,6 +35,15 @@ EXPECTED = {
         ("5.4e-42", "139.7", 70839, 70381, "transmark1", "YgbB"),
         ("2e-21", "72.7", 203548, 203850, "transmark1", "DUF2318"),
     ],
+    # Query names are TRAIN.<family>.<n>; both the prefix and the suffix go.
+    # Families seen: DUF2318 (.7, .15), 1-cysPrx_C (.12), Fic.A (.4, the
+    # family name itself holds a dot, so only the last .<n> is dropped).
+    "bath-fpw": [
+        ("8.6e-28", "93.1", 203270, 202974, "transmark1", "DUF2318"),
+        ("1.3e-25", "86.1", 250384, 250683, "transmark1", "DUF2318"),
+        ("5.4e-42", "139.7", 70839, 70381, "transmark1", "1-cysPrx_C"),
+        ("2e-21", "72.7", 203548, 203850, "transmark1", "Fic.A"),
+    ],
     "bath-fs": [
         ("8.6e-28", "93.1", 203270, 202974, "transmark1", "DUF2318"),
         ("1.3e-25", "86.1", 250384, 250683, "transmark1", "DUF2318"),
@@ -53,6 +62,16 @@ EXPECTED = {
         ("6.7e-25", "86.5", 250384, 250683, "transmark1", "DUF2318"),
         ("3.5e-27", "93.6", 279725, 279970, "transmark1", "Fic"),
         ("5.4e-08", "32.1", 125449, 125186, "transmark1", "DUF2318"),
+    ],
+    # phmmer on esl-translate ORFs, one query per training sequence. The
+    # coordinates are worked out as for hmmsearch-orfs; only the query names
+    # differ (TRAIN.DUF2318.7, TRAIN.DUF2318.15, TRAIN.Fic.A.4,
+    # TRAIN.1-cysPrx_C.12).
+    "hmmsearch-orfs-fpw": [
+        ("9.2e-27", "92.5", 203270, 202974, "transmark1", "DUF2318"),
+        ("6.7e-25", "86.5", 250384, 250683, "transmark1", "DUF2318"),
+        ("3.5e-27", "93.6", 279725, 279970, "transmark1", "Fic.A"),
+        ("5.4e-08", "32.1", 125449, 125186, "transmark1", "1-cysPrx_C"),
     ],
     # hmmsearch on pyrodigal genes. The description gives "# start # end #
     # strand". Strand 1: from = start + 3*(ali_from - 1),
@@ -90,6 +109,14 @@ EXPECTED = {
         ("2.684E-25", "88", 250384, 250689, "transmark1", "DUF2318"),
         ("3.786E-25", "89", 203270, 202983, "transmark1", "DUF2318"),
     ],
+    # Query names are TRAIN.<family>.<n>: NQRA.3, 1-cysPrx_C.12, DUF2318.7
+    # and DUF2318.126. Columns are used as for mmseqs-profile.
+    "mmseqs-fpw": [
+        ("1.211E-114", "346", 134884, 134105, "transmark1", "NQRA"),
+        ("5.928E-61", "194", 196781, 196281, "transmark1", "1-cysPrx_C"),
+        ("2.684E-25", "88", 250384, 250689, "transmark1", "DUF2318"),
+        ("3.786E-25", "89", 203270, 202983, "transmark1", "DUF2318"),
+    ],
     # The query is a protein; the trailing .<n> is dropped from the name.
     "tblastn": [
         ("1.15e-18", "73.6", 203270, 202965, "transmark1", "DUF2318"),
@@ -109,6 +136,12 @@ EXPECTED = {
 # (ORF or gene sequence, or the LAST MAF alignment), not from normalize.
 TRANSLATED = {
     "hmmsearch-orfs": [
+        (0, "VEDGHLHRFSYIATGGNNVRFIVVK", 99),
+        (1, "QLEDDKLHRYEYITEQGIGMRFIAI", 100),
+        (2, "WVPSVAVEAIHRQQTLEHGGLQGLR", 82),
+        (3, "RMEILAVRAGDGSIRTAFNTCQVCN", 88),
+    ],
+    "hmmsearch-orfs-fpw": [
         (0, "VEDGHLHRFSYIATGGNNVRFIVVK", 99),
         (1, "QLEDDKLHRYEYITEQGIGMRFIAI", 100),
         (2, "WVPSVAVEAIHRQQTLEHGGLQGLR", 82),

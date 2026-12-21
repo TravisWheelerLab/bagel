@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Family-pairwise search: every training sequence of every family is a query,
+# searched with phmmer against the six-frame ORFs of the targets. esl-translate
+# keeps ORFs of at least 20 amino acids (its default).
+set -euo pipefail
+queries_aa=$1; queries_dna=$2; targets=$3; out=$4; cpus=$5
+esl-reformat fasta "$queries_aa" > "$out/queries.fa"
+esl-translate "$targets" > "$out/orfs.fa"

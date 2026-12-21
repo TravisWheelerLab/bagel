@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# hits.m8 columns: DNA sequence, training sequence, qstart, qend, evalue,
+# bits. Training sequences are named TRAIN.<family>.<n>. MMseqs2 writes
+# qstart > qend for reverse-strand hits.
+set -euo pipefail
+searched=$1
+awk -v OFS='\t' '{ q = $2; sub(/^TRAIN\./, "", q); sub(/\.[0-9]+$/, "", q); print $5, $6, $3, $4, $1, q }' "$searched/hits.m8"

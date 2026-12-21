@@ -108,6 +108,12 @@ are the arguments the workflow passes.
      - profile
      - the same, with ``bathbuild --fs`` and ``bathsearch --fs``. The build
        adds the frameshift statistics that ``bathsearch --fs`` needs.
+   * - ``bath-fpw``
+     - sequences
+     - ``bathbuild --cpu $cpus`` builds one profile per training sequence from
+       the unaligned sequences, with the single-sequence defaults. ``bathsearch
+       --cpu $cpus -E $emax`` searches the DNA targets in the default mode,
+       as for ``bath``.
    * - ``hmmsearch-orfs``
      - profile
      - ``hmmbuild`` on the protein alignments. ``esl-translate`` (default
@@ -115,6 +121,13 @@ are the arguments the workflow passes.
        in six frames. ``hmmsearch -E $emax --domE $emax`` searches the ORFs.
        ``normalize`` converts amino acid positions in the ORF back to DNA
        coordinates.
+   * - ``hmmsearch-orfs-fpw``
+     - sequences
+     - ``esl-translate`` (default settings) translates the targets in six
+       frames. ``phmmer -E $emax --domE $emax`` searches the ORFs with every
+       training sequence as a query. ``normalize`` converts amino acid
+       positions in the ORF back to DNA coordinates, as for
+       ``hmmsearch-orfs``.
    * - ``hmmsearch-pyrodigal``
      - profile
      - the same, but the proteins come from ``pyrodigal -p meta``, which
@@ -131,6 +144,12 @@ are the arguments the workflow passes.
        search -e $emax`` with the DNA targets as the query database, so
        MMseqs2 translates the DNA. The flags follow ``x-mmseqs`` in
        BATH-paper.
+   * - ``mmseqs-fpw``
+     - sequences
+     - ``mmseqs createdb`` on the targets and on the training sequences, then
+       ``mmseqs search -e $emax`` with the DNA targets as the query database
+       and the training sequences as the target database, so MMseqs2
+       translates the DNA.
    * - ``tblastn``
      - sequences
      - ``makeblastdb -dbtype nucl`` on the targets, then ``tblastn -evalue
@@ -151,9 +170,9 @@ Departures from default settings
 
 These are the choices that the script comments explain.
 
-* Four wrappers split their queries into several files and run one search job
+* Five wrappers split their queries into several files and run one search job
   per file at the same time, because one job with many threads uses the cores
-  poorly. The two hmmsearch wrappers and ``tblastn`` run ``cpus / 4`` jobs
+  poorly. The two hmmsearch wrappers, ``hmmsearch-orfs-fpw`` and ``tblastn`` run ``cpus / 4`` jobs
   with 4 threads each, and ``nhmmer`` runs ``cpus / 8`` jobs with 8 threads
   each. With fewer cpus than one job's threads they run one job with ``cpus``
   threads. Every job searches the whole target set, so the E-values are the
@@ -170,5 +189,6 @@ These are the choices that the script comments explain.
   does in BATH-paper, and adds ``--max-hsps 0``. Without that flag DIAMOND
   reports one alignment per pair of target sequence and protein, and a target
   sequence here holds many planted copies of a family.
-* ``hmmsearch-orfs`` and ``hmmsearch-pyrodigal`` report one hit per domain,
+* ``hmmsearch-orfs``, ``hmmsearch-orfs-fpw`` and ``hmmsearch-pyrodigal``
+  report one hit per domain,
   with the domain's independent E-value and score, not one per sequence.

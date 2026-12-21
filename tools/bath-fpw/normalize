@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# bathsearch --tblout columns (BATH 2.0): 2 target, 4 query, 10 ali from,
+# 11 ali to, 12 E-value, 13 score. Coordinates are nucleotides in the target,
+# with ali from > ali to on the reverse strand.
+set -euo pipefail
+searched=$1
+awk -v OFS='\t' '!/^#/ { q = $4; sub(/^TRAIN\./, "", q); sub(/\.[0-9]+$/, "", q); print $12, $13, $10, $11, $2, q }' "$searched/hits.tbl"

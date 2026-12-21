@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Family-pairwise search: one BATH profile HMM per training sequence, built
+# from the unaligned sequences with BATH's single-sequence defaults.
+set -euo pipefail
+queries_aa=$1; queries_dna=$2; targets=$3; out=$4; cpus=$5
+esl-reformat fasta "$queries_aa" > "$out/queries.fa"
+bathbuild --cpu "$cpus" "$out/queries.bhmm" "$out/queries.fa" > "$out/bathbuild.log"

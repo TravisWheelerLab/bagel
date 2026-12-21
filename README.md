@@ -132,9 +132,10 @@ is the name without the `TRAIN.` prefix. The workflow times `prepare` and
 
 A tool that takes single sequences as queries, not profiles, gets every
 training sequence of every family as a query, and `normalize` reports the
-family each sequence came from. For such a tool, treat `emax` as the expected
-number of chance alignments for one query sequence against all the target DNA.
-Some tools compute E-values over a different search space. See the `last` and
+family each sequence came from. These queries are named `TRAIN.<family>.<n>`,
+and `normalize` drops the `TRAIN.` prefix and the trailing `.<n>`. For such a
+tool, treat `emax` as the expected number of chance alignments for one query
+sequence against all the target DNA. Some tools compute E-values over a different search space. See the `last` and
 `diamond-blastx` wrappers for the conversion.
 
 ## Included wrappers
@@ -143,10 +144,13 @@ Some tools compute E-values over a different search space. See the `last` and
 |---|---|
 | `bath` | BATH: protein profile HMMs against DNA |
 | `bath-fs` | BATH with frameshift-aware alignment (`--fs`) |
+| `bath-fpw` | BATH with one single-sequence profile per training sequence, built with `bathbuild` from the unaligned sequences |
 | `hmmsearch-orfs` | hmmsearch with protein profile HMMs against the six-frame ORFs that `esl-translate` finds in the targets |
+| `hmmsearch-orfs-fpw` | phmmer with every training sequence as a query against the same six-frame ORFs |
 | `hmmsearch-pyrodigal` | hmmsearch against the genes that pyrodigal predicts in the targets, in metagenomic mode |
 | `nhmmer` | nhmmer with DNA profile HMMs, as a DNA-to-DNA baseline |
 | `mmseqs-profile` | MMseqs2 with one protein profile per family against the DNA targets |
+| `mmseqs-fpw` | MMseqs2 with the training sequences in a plain protein database, searched by the DNA targets |
 | `tblastn` | tblastn with every training sequence as a query |
 | `diamond-blastx` | DIAMOND blastx of the DNA targets against the training sequences |
 | `last` | LAST of the DNA targets against the training sequences |

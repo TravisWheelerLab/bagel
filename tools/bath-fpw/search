@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# BATH 2.0 default mode: translated alignment without frameshifts.
+set -euo pipefail
+prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
+bathsearch --cpu "$cpus" -E "$emax" -o /dev/null --tblout "$out/hits.tbl" "$prepared/queries.bhmm" "$targets"
