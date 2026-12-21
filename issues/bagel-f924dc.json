@@ -15,7 +15,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-21T01:31:17.499542694Z",
-  "updated_at": "2026-12-21T04:13:05.529471073Z",
+  "updated_at": "2026-12-21T04:36:41.466015806Z",
   "closed_at": "2026-12-21T04:13:05.529471073Z",
   "close_reason": "All nine tools ran on transmark01 at 32 cores; results, figure and a coverage comparison are in the notes.",
   "resolution": "done",
@@ -34,6 +34,14 @@
       "author": "Travis/b59b6023",
       "text": "The scorer counts a positive as found when one hit overlaps it, so a tool that reports two fragments on either side of a frameshift gets the same credit as one that aligns across it. bench/analysis/coverage.py measures the difference: the fraction of each positive's nucleotides covered by same-family, same-strand hits ranked before 1 false positive per query. On transmark01, bath-fs covers 64.3% of all planted nucleotides with 1.02 hits per found positive; bath covers 46.5% with 1.65 hits; hmmsearch-orfs 45.4% with 1.67. On transmark00 bath and bath-fs both cover 72%. Tables: bench/analysis/coverage-transmark0{0,1}.tsv.",
       "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "25e6452d",
+      "at": "2026-12-21T04:36:41.466014774Z",
+      "author": "Travis/b59b6023",
+      "text": "2026-12-20: Travis said not to bother with the 1% benchmark or with bath-fs. Neither goes in the paper. The files stay in bench/full-transmark01 and bench/analysis.",
+      "commit": "1280610",
       "branch": "dsl2-harness"
     }
   ],
