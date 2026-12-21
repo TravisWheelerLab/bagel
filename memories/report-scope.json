@@ -1,0 +1,10 @@
+{
+  "slug": "report-scope",
+  "text": "Decided by Travis 2026-12-20: the paper reports transmark00 only (no frameshifts) and eight tools: bath, hmmsearch-orfs, tblastn, mmseqs-profile, last, diamond-blastx, nhmmer, hmmsearch-pyrodigal. Leave out bath-fs and transmark01 (1% frameshift). Table: bench/full/final-transmark00/results/results.tsv. Figure: bench/full/figures/transmark00-curves.",
+  "created_at": "2026-12-21T04:36:41.492461467Z",
+  "updated_at": "2026-12-21T04:36:41.492461467Z",
+  "stamp": {
+    "commit": "1280610",
+    "branch": "dsl2-harness"
+  }
+}
