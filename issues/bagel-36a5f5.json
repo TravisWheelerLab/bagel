@@ -17,7 +17,7 @@
   "lease_expires": "2026-12-21T10:38:25.27561795Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.802119755Z",
-  "updated_at": "2026-12-21T18:54:44.55056969Z",
+  "updated_at": "2026-12-21T20:56:50.57534038Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -43,6 +43,14 @@
       "at": "2026-12-21T18:54:44.550568655Z",
       "author": "Travis/b59b6023",
       "text": "600-nt run finished 2026-12-21 11:54 MST (bench/cut/full/run600). 45,016 fragments. Fraction found at 1 / 10 false positives per query: bath 64.3% / 67.7%; hmmsearch-orfs 63.2% / 66.8%; bath-fpw 58.2% / 62.4%; diamond-blastx 56.6% / 61.2%; tblastn 54.8% / 58.7%; mmseqs-profile 53.7% / 54.8%; hmmsearch-pyrodigal 53.1% / 54.8%; last 53.1% / 56.1%; mmseqs-fpw 51.7% / 54.3%; nhmmer 45.4% / 49.1%. Wall times overlapped the phmmer family-pairwise run. 300 and 1,200 nt run next from queue-after-A.sh.",
+      "commit": "b71526a",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "30f5b77e",
+      "at": "2026-12-21T20:56:50.575338518Z",
+      "author": "Travis/b59b6023",
+      "text": "Why hmmsearch-pyrodigal finds a larger fraction at 600 nt (53.1%) than on the uncut target (46.8%): pyrodigal -p meta lets a gene run off the end of a sequence. Uncut target: 467,306 predicted genes, all but 2 complete (start and stop codon needed). 600-nt pieces: 1,002,183 predictions, 89% partial. 150-nt pieces: 2,586,047 predictions, 99.99% partial, 61% open at both ends. So on short pieces Pyrodigal predicts 2 to 5 times as many genes and a planted domain needs only an open frame, which is close to a six-frame translation. Counts are from prepared/genes.gff in each run's work directory.",
       "commit": "b71526a",
       "branch": "dsl2-harness"
     }
