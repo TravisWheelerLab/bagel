@@ -3,7 +3,7 @@
   "title": "Record wall time, CPU time and peak memory for every tool stage",
   "body": "The BATH-paper wrappers time only the search call and record no memory. Use the Nextflow trace file, or wrap each stage in `/usr/bin/time -v`, and report index building separately from search.",
   "type": "feature",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 2,
   "labels": [
     "harness"
@@ -14,13 +14,13 @@
   ],
   "related": [],
   "assignee": "Travis/b59b6023",
-  "lease_expires": "2026-12-20T20:14:14.701365869Z",
+  "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.676294634Z",
-  "updated_at": "2026-12-21T01:28:29.308070044Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-21T01:28:39.428974614Z",
+  "closed_at": "2026-12-21T01:28:39.428974614Z",
+  "close_reason": "bin/bagel-time records wall time, CPU time and peak memory summed over every process of a stage; results.tsv carries them for prepare and search. Measured for all nine tools in bench/full/final-transmark00, on a shared machine.",
+  "resolution": "done",
   "notes": [
     {
       "id": "e2646420",
@@ -68,6 +68,9 @@
       "commit": "0e59e77",
       "branch": "main"
     },
-    "closed": null
+    "closed": {
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    }
   }
 }
