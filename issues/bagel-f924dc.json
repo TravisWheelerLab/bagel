@@ -15,11 +15,20 @@
   "lease_expires": "2026-12-21T01:46:21.781838429Z",
   "defer_until": null,
   "created_at": "2026-12-21T01:31:17.499542694Z",
-  "updated_at": "2026-12-21T01:31:21.781838429Z",
+  "updated_at": "2026-12-21T04:13:05.474483546Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "bf9c3fab",
+      "at": "2026-12-21T04:13:05.474482739Z",
+      "author": "Travis/b59b6023",
+      "text": "Run ended 2026-12-20 21:11 MST (bench/full-transmark01/run1/results/results.tsv). Fraction of positives found at 1 false positive per query, transmark01 then transmark00: bath-fs 72.9% / 80.0%; bath 66.4% / 80.2%; hmmsearch-orfs 64.9% / 78.0%; last 56.9% / 66.0%; tblastn 56.3% / 70.5%; mmseqs-profile 54.7% / 66.4%; nhmmer 51.6% / 55.8%; diamond-blastx 44.7% / 58.9%; hmmsearch-pyrodigal 28.6% / 46.8%. At 0.01 false positives per query bath-fs finds 66.1% and bath 56.4%. Search times match the transmark00 run to within a few percent. Figure: bench/full-transmark01/figures/transmark01-curves.{pdf,png}.",
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "9a959b3",
