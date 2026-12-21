@@ -3,7 +3,7 @@
   "title": "Run the full-size transmark benchmark on all chosen tools",
   "body": "Run on this machine (192 cores, 1 TB RAM). Use the same thread count for every tool and state it. `/home` had 1.3 TB free on 2026-12-20, so keep the Nextflow work directory under watch.\n\nKeep the results table, the trace file and the exact commands.",
   "type": "task",
-  "status": "open",
+  "status": "closed",
   "priority": 1,
   "labels": [
     "benchmark1"
@@ -21,10 +21,10 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.776916153Z",
-  "updated_at": "2026-12-21T01:28:29.335021708Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-21T01:28:39.456816986Z",
+  "closed_at": "2026-12-21T01:28:39.456816986Z",
+  "close_reason": "All nine tools ran in one serial run on transmark00 at 32 cores (bench/full/final-transmark00/results/results.tsv).",
+  "resolution": "done",
   "notes": [
     {
       "id": "4b19fb79",
@@ -80,6 +80,9 @@
       "commit": "0e59e77",
       "branch": "main"
     },
-    "closed": null
+    "closed": {
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    }
   }
 }
