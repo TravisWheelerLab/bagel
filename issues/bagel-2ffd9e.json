@@ -17,7 +17,7 @@
   "lease_expires": "2026-12-20T20:14:14.701365869Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.676294634Z",
-  "updated_at": "2026-12-20T22:42:43.932309442Z",
+  "updated_at": "2026-12-21T01:28:29.308070044Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -51,6 +51,14 @@
       "at": "2026-12-20T22:42:43.932307855Z",
       "author": "Travis/b59b6023",
       "text": "final2 stopped for the rename. The serial run is now bench/full/final-transmark00, started 15:42 MST on 2026-12-20 at commit 9a959b3 plus an uncommitted docs-only edit.",
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "9d995cee",
+      "at": "2026-12-21T01:28:29.308068258Z",
+      "author": "Travis/b59b6023",
+      "text": "Serial run of all nine tools on transmark00 ended 2026-12-20 18:25 MST (bench/full/final-transmark00, BAGEL 9a959b3, --cpus 32, one tool at a time). Search wall s / CPU s / peak memory summed over all processes in GB: bath 297 / 9,452 / 1.1; bath-fs 353 / 11,216 / 1.5; mmseqs-profile 99 / 1,580 / 4.2; diamond-blastx 441 / 8,096 / 7.6; last 878 / 7,998 / 3.7; tblastn (8 jobs x 4 threads) 1,842 / 48,110 / 11.2; hmmsearch-orfs (8 x 4) 2,463 / 51,994 / 0.34, plus 33 s to translate; hmmsearch-pyrodigal (8 x 4) 82 / 1,360 / 0.27, plus 267 s and 15.1 GB to call genes; nhmmer (4 x 8) 3,075 / 98,964 / 2.1. Other users' jobs held the load average between 24 and 53 on this 192-core machine during the run, so the wall times come from a shared machine.",
       "commit": "9a959b3",
       "branch": "dsl2-harness"
     }
