@@ -3,7 +3,7 @@
   "title": "Add a coverage column to bagel-score",
   "body": "bagel-score counts a positive as found when one hit overlaps it. On a benchmark with frameshifts that hides the gain from aligning across a frameshift (see the notes on bagel-f924dc). Proposed column: mean fraction of each positive's nucleotides covered by same-family, same-strand hits ranked before 1 false positive per query. bench/analysis/coverage.py in the notebook workspace computes it from the annotated hits and is the starting point. Not started; Travis has not been asked yet.",
   "type": "task",
-  "status": "open",
+  "status": "closed",
   "priority": 2,
   "labels": [
     "scorer"
@@ -15,16 +15,19 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-21T04:13:05.559417088Z",
-  "updated_at": "2026-12-21T04:13:05.559417088Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-21T04:36:41.439856973Z",
+  "closed_at": "2026-12-21T04:36:41.439856973Z",
+  "close_reason": "Travis decided on 2026-12-20 not to report the 1% frameshift benchmark, so a coverage column is not needed for this revision.",
+  "resolution": "dropped",
   "notes": [],
   "stamps": {
     "created": {
       "commit": "9a959b3",
       "branch": "dsl2-harness"
     },
-    "closed": null
+    "closed": {
+      "commit": "1280610",
+      "branch": "dsl2-harness"
+    }
   }
 }
