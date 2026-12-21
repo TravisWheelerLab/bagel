@@ -15,11 +15,20 @@
   "lease_expires": "2026-12-21T04:58:04.270555399Z",
   "defer_until": null,
   "created_at": "2026-12-21T04:43:04.246322588Z",
-  "updated_at": "2026-12-21T04:43:04.270555399Z",
+  "updated_at": "2026-12-21T08:50:10.534636264Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "9f97f145",
+      "at": "2026-12-21T08:50:10.534635567Z",
+      "author": "Travis/b59b6023",
+      "text": "Full-size results on transmark00, fraction found at 1 and at 10 false positives per query: bath-fpw 74.6% / 78.9% (bath with profiles 80.2% / 83.0%), search 6,187 s and 54.8 CPU-hours against 297 s; mmseqs-fpw 64.1% / 66.8% (mmseqs-profile 66.4% / 68.3%), search 333 s against 99 s. Files: bench/full/fpw/quick/results/results.tsv. mmseqs-fpw reported 24 million hits and bagel-score did not finish on them in over two hours: remove_redundant and classify compared every hit with every kept hit of its group and every positive of its target. Both now use sorted lookups (uncommitted, bin/bagel-score). Re-scoring tblastn, last, bath and bath-fpw gives byte-identical files; tblastn went from 235 s to 13 s and mmseqs-fpw scores in 194 s. hmmsearch-orfs-fpw (phmmer) started 01:44 MST 2026-12-21 in bench/full/fpw/hmmsearch.",
+      "commit": "1280610",
+      "branch": "dsl2-harness"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "1280610",
