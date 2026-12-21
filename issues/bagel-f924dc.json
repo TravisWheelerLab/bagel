@@ -3,7 +3,7 @@
   "title": "Run the nine tools on transmark01 (1% frameshift rate)",
   "body": "Generated 2026-12-20 in bench/full-transmark01 with the transmark00 command and 0.01 as the last argument. The 1,500 families and their train and test counts match transmark00. The sequences drawn differ, because planting frameshifts draws from the same random stream. An indel starts at each nucleotide with probability 0.01, half insertions and half deletions, and extends with probability 0.5 per step, so 6 in 7 indels shift the reading frame. 26,058 of the 28,431 positives have at least one indel. The run started 18:30 MST in bench/full-transmark01/run1 at BAGEL 9a959b3, all nine tools, --cpus 32. Travis had been asked whether he wants this benchmark and had not answered when the run started.",
   "type": "task",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 2,
   "labels": [
     "benchmark"
@@ -12,13 +12,13 @@
   "blocked_by": [],
   "related": [],
   "assignee": "Travis/b59b6023",
-  "lease_expires": "2026-12-21T01:46:21.781838429Z",
+  "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-21T01:31:17.499542694Z",
-  "updated_at": "2026-12-21T04:13:05.504790985Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-21T04:13:05.529471073Z",
+  "closed_at": "2026-12-21T04:13:05.529471073Z",
+  "close_reason": "All nine tools ran on transmark01 at 32 cores; results, figure and a coverage comparison are in the notes.",
+  "resolution": "done",
   "notes": [
     {
       "id": "bf9c3fab",
@@ -42,6 +42,9 @@
       "commit": "9a959b3",
       "branch": "dsl2-harness"
     },
-    "closed": null
+    "closed": {
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    }
   }
 }
