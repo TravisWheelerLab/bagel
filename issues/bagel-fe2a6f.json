@@ -3,7 +3,7 @@
   "title": "Write tool wrappers for the chosen tools",
   "body": "One directory per tool with `prepare`, `search` and `normalize` executables and a pinned version. Take the command lines from the BATH-paper `x-*` scripts and `prepare_queries_and_targets.sh`.\n\nReverse-strand hits must be written with `from > to`. A tool that always reports `from < to` would have each of its reverse-strand true positives scored as opposite-strand and ignored.\n\nStart with hmmsearch on `esl-translate` ORFs and MMseqs2, because both are already installed here.",
   "type": "feature",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 1,
   "labels": [
     "tools"
@@ -15,13 +15,13 @@
   ],
   "related": [],
   "assignee": "Travis/b59b6023",
-  "lease_expires": "2026-12-20T13:12:48.059036745Z",
+  "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.725385884Z",
-  "updated_at": "2026-12-20T18:00:17.420665646Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-21T01:28:29.415583861Z",
+  "closed_at": "2026-12-21T01:28:29.415583861Z",
+  "close_reason": "Ten wrappers in tools/: bath, bath-fs, hmmsearch-orfs, hmmsearch-pyrodigal, nhmmer, tblastn, mmseqs-profile, last, diamond-blastx, plus the pyrodigal variant. Nine were run at full size.",
+  "resolution": "done",
   "notes": [
     {
       "id": "0fac409b",
@@ -61,6 +61,9 @@
       "commit": "0e59e77",
       "branch": "main"
     },
-    "closed": null
+    "closed": {
+      "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    }
   }
 }
