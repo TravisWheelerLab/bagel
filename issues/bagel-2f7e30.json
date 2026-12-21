@@ -21,7 +21,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.776916153Z",
-  "updated_at": "2026-12-20T19:59:14.728709627Z",
+  "updated_at": "2026-12-21T01:28:29.335021708Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -64,6 +64,14 @@
       "author": "Travis/b59b6023",
       "text": "nhmmer on transmark01 (run1): 55.8% at 1 FP/query, 59.6% at 10, MER 13,552, search 4,474 s, 3.2 GB. All nine tools are now scored; figure with all nine is bench/full/figures/transmark01-curves.{pdf,png}, input all-tools.curves.tsv. Workflow scores for hmmsearch-orfs and mmseqs-profile match the hand scoring.",
       "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "5075ed87",
+      "at": "2026-12-21T01:28:29.335019719Z",
+      "author": "Travis/b59b6023",
+      "text": "The single serial run in bench/full/final-transmark00 (BAGEL 9a959b3) reproduces every accuracy number: its curves.tsv has the same rows as the curves from the earlier overlapping runs. results.tsv there is the table to cite. Timings are in the note on bagel-2ffd9e.",
+      "commit": "9a959b3",
       "branch": "dsl2-harness"
     }
   ],
