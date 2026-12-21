@@ -17,7 +17,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.851659115Z",
-  "updated_at": "2026-12-20T17:54:42.422601147Z",
+  "updated_at": "2026-12-21T16:56:40.338529066Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -28,6 +28,14 @@
       "author": "Travis/b59b6023",
       "text": "Searched the Overleaf projects Travis owns for 'petabase', 'codeathon' and 'PSSS': no match, so the manuscript source is probably owned by another author. Ask Travis where the section 5.3 source lives before drafting edits.",
       "commit": "420f9a8",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "3f122923",
+      "at": "2026-12-21T16:56:40.338528014Z",
+      "author": "Travis/b59b6023",
+      "text": "Drafts written 2026-12-21 in the notebook workspace, paper/section-5.3-draft.md and paper/reviewer-reply.md. Benchmark 1 text and Table X are complete; benchmark 2 text has [PENDING] marks for 300, 600 and 1,200 nt. Deslop pass done on both, tjw-voice pass on the reply. Still to do once benchmark 2 finishes: fill the pending numbers, then run adversarial reviewers on both files before Travis sees them as final. Open questions for Travis: where the manuscript source lives; whether the dsl2-harness branch gets merged to main before the paper cites the repository; whether cluster testing and container images belong in Future Work (my additions).",
+      "commit": "b71526a",
       "branch": "dsl2-harness"
     }
   ],
