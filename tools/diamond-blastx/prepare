@@ -2,7 +2,49 @@
 # Family-pairwise search: the training sequences form the protein database and
 # the DNA targets are the blastx queries. The flags follow x-diamond in
 # TravisWheelerLab/BATH-paper.
+#
+# DIAMOND misses alignments when a query is very long. On a benchmark with ten
+# 100-Mb targets it found 59% of the planted sequences at 1 false positive per
+# query, and 71% when the same targets were given to it in 100-kb pieces. So
+# the targets are cut into windows of WINDOW nucleotides that overlap by
+# OVERLAP, and each window is one query. A window is named
+# <target>|<offset>, where offset is the number of nucleotides before the
+# window in its target; normalize adds it back. The overlap has to be longer
+# than any planted sequence so that each one lies whole in some window.
 set -euo pipefail
 queries_aa=$1; queries_dna=$2; targets=$3; out=$4; cpus=$5
+WINDOW=100000
+OVERLAP=10000
 esl-reformat fasta "$queries_aa" > "$out/queries.fa"
 diamond makedb --threads "$cpus" --in "$out/queries.fa" -d "$out/queries" > "$out/makedb.log" 2>&1
+python3 - "$targets" "$out/windows.fa" "$WINDOW" "$OVERLAP" <<'PY'
+import sys
+
+targets, out_path, window, overlap = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+step = window - overlap
+
+
+def write_windows(out, name, seq):
+    offset = 0
+    while True:
+        out.write(f">{name}|{offset}\n")
+        piece = seq[offset:offset + window]
+        for i in range(0, len(piece), 60):
+            out.write(piece[i:i + 60] + "\n")
+        if offset + window >= len(seq):
+            break
+        offset += step
+
+
+with open(targets) as fh, open(out_path, "w") as out:
+    name, parts = None, []
+    for line in fh:
+        if line.startswith(">"):
+            if name is not None:
+                write_windows(out, name, "".join(parts))
+            name, parts = line[1:].split()[0], []
+        else:
+            parts.append(line.strip())
+    if name is not None:
+        write_windows(out, name, "".join(parts))
+PY

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
+# The queries are the windows that prepare cut from the targets.
 # emax means the same as for tblastn: the expected number of chance alignments
 # for one protein against the whole target set. DIAMOND computes an E-value for
-# one DNA target sequence against the whole protein database, so the equivalent
-# cutoff is emax * number of proteins / number of target sequences.
+# one DNA window against the whole protein database, so the equivalent cutoff
+# is emax * number of proteins / number of windows.
 nprot=$(grep -c '^>' "$prepared/queries.fa")
-ntarget=$(grep -c '^>' "$targets")
-evalue=$(awk -v e="$emax" -v n="$nprot" -v t="$ntarget" 'BEGIN { printf "%g", e * n / t }')
+nwindow=$(grep -c '^>' "$prepared/windows.fa")
+evalue=$(awk -v e="$emax" -v n="$nprot" -v t="$nwindow" 'BEGIN { printf "%g", e * n / t }')
 diamond blastx -p "$cpus" -e "$evalue" -F 15 --ultra-sensitive -k 0 --max-hsps 0 \
-    -q "$targets" -d "$prepared/queries" -o "$out/hits.tsv" \
+    -q "$prepared/windows.fa" -d "$prepared/queries" -o "$out/hits.tsv" \
     --outfmt 6 qseqid sseqid qstart qend evalue bitscore > "$out/search.log" 2>&1

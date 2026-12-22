@@ -124,10 +124,13 @@ EXPECTED = {
         ("3.84e-86", "273", 134884, 134105, "transmark1", "NQRA"),
         ("1.40e-04", "33.5", 125398, 125177, "transmark1", "DUF2318"),
     ],
+    # The DNA is searched in windows named <target>|<offset>. The fixture has
+    # windows at offsets 90000, 0 and 180000, and the offset is added to both
+    # coordinates: 44884 + 90000 = 134884, 70387 + 180000 = 250387.
     "diamond-blastx": [
-        ("2.05e-90", "290", 134884, 134105, "transmark1", "NQRA"),
-        ("1.01e-65", "219", 68527, 67775, "transmark1", "NQRA"),
-        ("2.57e-18", "77.8", 250387, 250674, "transmark1", "DUF2318"),
+        ("6.54e-91", "290", 134884, 134105, "transmark1", "NQRA"),
+        ("3.23e-66", "219", 68527, 67775, "transmark1", "NQRA"),
+        ("8.22e-19", "77.8", 250387, 250674, "transmark1", "DUF2318"),
     ],
 }
 

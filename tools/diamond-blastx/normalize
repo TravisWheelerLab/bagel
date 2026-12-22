@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
-# hits.tsv columns: DNA sequence, training sequence, qstart, qend, evalue,
-# bitscore. DIAMOND writes qstart > qend for reverse-strand hits.
+# hits.tsv columns: window, training sequence, qstart, qend, evalue, bitscore.
+# A window is named <target>|<offset>; the offset is added to both coordinates
+# to give positions in the target. DIAMOND writes qstart > qend for
+# reverse-strand hits.
 set -euo pipefail
 searched=$1
-awk -v OFS='\t' '{ q = $2; sub(/^TRAIN\./, "", q); sub(/\.[0-9]+$/, "", q); print $5, $6, $3, $4, $1, q }' "$searched/hits.tsv"
+awk -v OFS='\t' '{
+    target = $1; offset = $1
+    sub(/\|[0-9]+$/, "", target); sub(/^.*\|/, "", offset)
+    q = $2; sub(/^TRAIN\./, "", q); sub(/\.[0-9]+$/, "", q)
+    print $5, $6, $3 + offset, $4 + offset, target, q
+}' "$searched/hits.tsv"
