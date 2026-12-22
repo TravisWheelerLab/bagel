@@ -1,0 +1,30 @@
+{
+  "id": "bagel-6f7746",
+  "title": "diamond-blastx finds fewer positives when a target sequence is 100 Mb long",
+  "body": "On uncut transmark00 (ten 100-Mb targets, which DIAMOND takes as queries) the wrapper found 58.9% of positives at 1 false positive per query and reported only 168 false positives. On the same benchmark cut into 100-kb pieces it found 71.2%; BATH, run as a control, found 80.1% cut and 80.2% uncut (bench/diamond-chunk in the notebook workspace). The cause inside DIAMOND is not known.\n\nFix: prepare cuts the targets into 100-kb windows that overlap by 10 kb, search uses the windows as queries, normalize maps coordinates back. Rerun on uncut transmark00 with the changed wrapper: 71.3% at 1 false positive per query, 74.7% at 10, search 297 s (bench/full/diamond-windows). The change is in the working tree of dsl2-harness, not yet committed. Benchmark 2 does not need a rerun: its pieces are shorter than a window.",
+  "type": "task",
+  "status": "open",
+  "priority": 1,
+  "labels": [
+    "tools"
+  ],
+  "parent": "bagel-080beb",
+  "blocked_by": [],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-12-22T03:53:31.083630594Z",
+  "updated_at": "2026-12-22T03:53:31.083630594Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "b71526a",
+      "branch": "dsl2-harness"
+    },
+    "closed": null
+  }
+}
