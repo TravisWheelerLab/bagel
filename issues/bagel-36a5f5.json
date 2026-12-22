@@ -17,7 +17,7 @@
   "lease_expires": "2026-12-21T10:38:25.27561795Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.802119755Z",
-  "updated_at": "2026-12-21T23:17:21.139341491Z",
+  "updated_at": "2026-12-22T03:26:14.813050272Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -59,6 +59,14 @@
       "at": "2026-12-21T23:17:21.139339488Z",
       "author": "Travis/b59b6023",
       "text": "300-nt run finished 2026-12-21 16:15 MST (bench/cut/full/run300). 61,666 fragments. Fraction found at 1 / 10 false positives per query: bath 55.8% / 59.7%; hmmsearch-orfs 55.3% / 59.2%; bath-fpw 49.5% / 53.9%; hmmsearch-pyrodigal 49.2% / 51.6%; diamond-blastx 49.2% / 53.5%; tblastn 47.1% / 51.0%; mmseqs-profile 46.6% / 47.4%; last 46.0% / 49.2%; mmseqs-fpw 44.6% / 47.4%; nhmmer 39.5% / 43.1%. 1,200 nt started 16:16 MST with nothing else of ours running.",
+      "commit": "b71526a",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "58e781fe",
+      "at": "2026-12-22T03:26:14.813048512Z",
+      "author": "Travis/b59b6023",
+      "text": "1,200-nt run finished 2026-12-21 20:25 MST (bench/cut/full/run1200), with no other run of ours on the server. 36,720 fragments. Fraction found at 1 / 10 false positives per query: bath 70.5% / 73.7%; hmmsearch-orfs 69.0% / 72.3%; bath-fpw 64.5% / 68.8%; diamond-blastx 62.5% / 67.2%; tblastn 61.0% / 64.8%; mmseqs-profile 58.7% / 60.1%; last 58.0% / 61.0%; mmseqs-fpw 56.7% / 59.3%; hmmsearch-pyrodigal 55.0% / 56.4%; nhmmer 49.4% / 53.1%. All four lengths are in bench/cut/full/cut-summary.tsv; figures cut-summary.png (ten tools) and cut-summary-eight-tools.png, drawn by bench/analysis/cut-summary.py.",
       "commit": "b71526a",
       "branch": "dsl2-harness"
     }
