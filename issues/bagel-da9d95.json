@@ -18,7 +18,7 @@
   "lease_expires": "2026-12-20T18:08:24.897841108Z",
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.873816489Z",
-  "updated_at": "2026-12-21T01:28:39.559993986Z",
+  "updated_at": "2026-12-22T06:03:08.88097061Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -37,6 +37,14 @@
       "author": "Travis/b59b6023",
       "text": "Tests pass locally (40 passed). .github/workflows/ci.yml has never run on GitHub; left open until it has.",
       "commit": "9a959b3",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "b80ebe2d",
+      "at": "2026-12-22T06:03:08.880969671Z",
+      "author": "Travis/b59b6023",
+      "text": "Still to do after commit 9ecb357: (1) no test covers the window cutting in tools/diamond-blastx/prepare; only normalize is tested. (2) docs/workflow.rst line 127 says 'nine bundled tools' and there are twelve wrapper directories; bagel-plot's KNOWN list also lacks the three fpw tools. (3) CI has never run on GitHub, because dsl2-harness has no pull request to main.",
+      "commit": "9ecb357",
       "branch": "dsl2-harness"
     }
   ],
