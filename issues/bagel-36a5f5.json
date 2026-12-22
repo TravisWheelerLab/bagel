@@ -3,7 +3,7 @@
   "title": "Benchmark 2: truncated domains, from the transmark positives",
   "body": "`benchmarks/subsequences/generate_seqs.sh` in the codeathon repo ignores its length argument (it hardcodes 30 aa), seeds from `$RANDOM`, labels two of the three frames in the wrong order, and writes no truth table.\n\nRewrite it to cut windows of 150, 300, 600 and 1200 nt from the positives and from the decoys with a fixed seed, and to write a `.pos`-style table so the benchmark 1 scorer can score it.",
   "type": "feature",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 2,
   "labels": [
     "benchmark2"
@@ -14,13 +14,13 @@
   ],
   "related": [],
   "assignee": "Travis/b59b6023",
-  "lease_expires": "2026-12-21T10:38:25.27561795Z",
+  "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.802119755Z",
-  "updated_at": "2026-12-22T03:26:14.813050272Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-12-22T03:26:14.83805966Z",
+  "closed_at": "2026-12-22T03:26:14.83805966Z",
+  "close_reason": "Benchmark 2 ran at 150, 300, 600 and 1,200 nt with ten tools each. BATH and hmmsearch on six-frame ORFs found the most fragments at every length, from 42% at 150 nt to 70% at 1,200 nt at 1 false positive per query. The cutting script and its tests are in commit 4286fc3.",
+  "resolution": "done",
   "notes": [
     {
       "id": "8dfdcdf6",
@@ -76,6 +76,9 @@
       "commit": "0e59e77",
       "branch": "main"
     },
-    "closed": null
+    "closed": {
+      "commit": "b71526a",
+      "branch": "dsl2-harness"
+    }
   }
 }
