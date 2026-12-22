@@ -17,7 +17,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.851659115Z",
-  "updated_at": "2026-12-22T03:53:31.111351948Z",
+  "updated_at": "2026-12-22T18:15:41.67323987Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -44,6 +44,14 @@
       "author": "Travis/b59b6023",
       "text": "Second versions of paper/section-5.3-draft.md and paper/reviewer-reply.md written 2026-12-21 after two sub-agent reviews (science, readability). Changes: DIAMOND row is now the windowed run (71.3% / 74.7%); share of planted sequences left whole corrected to 2.8% at 150 nt and 66.6% at 1,200 nt; Table W added for benchmark 2; tool-setting caveats added (frameshift options, LAST without last-train, job splitting, truncated 10-per-query cells); benchmark 3 pilot described from the Snakefile in git history (3dfc646). The header comment of the section draft lists what Travis still has to settle.",
       "commit": "b71526a",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "dbac0776",
+      "at": "2026-12-22T18:15:41.673237707Z",
+      "author": "Travis/b59b6023",
+      "text": "2026-12-22, Travis asked what happens with LAST/DIAMOND frameshift options off and with last-train. Full transmark00, 32 threads, one run each, wrappers in a scratch copy (bench/full/nofs/bagel/tools/{last-nofs,diamond-blastx-nofs,last-trained}), found at 1 / 10 FP per query: LAST -F0 66.2% / 68.9% (with -F15: 66.0% / 68.8%). DIAMOND windows without -F: 67.6% / 67.9%, only 5,101 FPs and 24,978 kept hits (with -F 15: 71.3% / 74.7%, 569,666 kept hits); cause of the smaller hit list not looked into. LAST with last-train --codon parameters: 61.9% / 65.2%; training took 68 s and did converge at full size (it had only failed on the 10 Mb tiny benchmark). Draft text and wrapper comments that say last-train did not converge are wrong for the full benchmark. Results in bench/full/nofs/results and bench/full/last-train/run/results. Wrappers in the repo not changed yet; waiting on Travis's choice of settings.",
+      "commit": "9ecb357",
       "branch": "dsl2-harness"
     }
   ],
