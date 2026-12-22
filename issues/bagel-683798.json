@@ -17,7 +17,7 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-12-20T12:15:18.851659115Z",
-  "updated_at": "2026-12-21T16:56:40.338529066Z",
+  "updated_at": "2026-12-22T03:53:31.111351948Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
@@ -35,6 +35,14 @@
       "at": "2026-12-21T16:56:40.338528014Z",
       "author": "Travis/b59b6023",
       "text": "Drafts written 2026-12-21 in the notebook workspace, paper/section-5.3-draft.md and paper/reviewer-reply.md. Benchmark 1 text and Table X are complete; benchmark 2 text has [PENDING] marks for 300, 600 and 1,200 nt. Deslop pass done on both, tjw-voice pass on the reply. Still to do once benchmark 2 finishes: fill the pending numbers, then run adversarial reviewers on both files before Travis sees them as final. Open questions for Travis: where the manuscript source lives; whether the dsl2-harness branch gets merged to main before the paper cites the repository; whether cluster testing and container images belong in Future Work (my additions).",
+      "commit": "b71526a",
+      "branch": "dsl2-harness"
+    },
+    {
+      "id": "81ba5b21",
+      "at": "2026-12-22T03:53:31.11135106Z",
+      "author": "Travis/b59b6023",
+      "text": "Second versions of paper/section-5.3-draft.md and paper/reviewer-reply.md written 2026-12-21 after two sub-agent reviews (science, readability). Changes: DIAMOND row is now the windowed run (71.3% / 74.7%); share of planted sequences left whole corrected to 2.8% at 150 nt and 66.6% at 1,200 nt; Table W added for benchmark 2; tool-setting caveats added (frameshift options, LAST without last-train, job splitting, truncated 10-per-query cells); benchmark 3 pilot described from the Snakefile in git history (3dfc646). The header comment of the section draft lists what Travis still has to settle.",
       "commit": "b71526a",
       "branch": "dsl2-harness"
     }
