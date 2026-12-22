@@ -156,7 +156,7 @@ sequence against all the target DNA. Some tools compute E-values over a differen
 | `mmseqs-profile` | MMseqs2 with one protein profile per family against the DNA targets |
 | `mmseqs-fpw` | MMseqs2 with the training sequences in a plain protein database, searched by the DNA targets |
 | `tblastn` | tblastn with every training sequence as a query |
-| `diamond-blastx` | DIAMOND blastx of the DNA targets, in overlapping 100-kb windows, against the training sequences |
+| `diamond-blastx` | DIAMOND blastx of the DNA targets, in overlapping 10-kb windows, against the training sequences |
 | `last` | LAST of the DNA targets against the training sequences |
 
 ## Tests

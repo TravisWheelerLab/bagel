@@ -61,8 +61,8 @@ which it places insertions and deletions in the planted sequences. The
 benchmarks used with BAGEL so far, including the micro benchmark, set it to
 ``0.0``, so their planted sequences have no frameshifts. A benchmark made with
 a rate above zero tests whether a tool can align across frameshifts, which is
-what the ``bath-fs`` wrapper and the ``-F15`` options of ``last`` and
-``diamond-blastx`` are for.
+what the ``bath-fs`` wrapper is for. The ``last`` and ``diamond-blastx``
+wrappers run without their frameshift options (``-F``).
 
 Cutting a benchmark into short pieces
 -------------------------------------

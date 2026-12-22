@@ -8,7 +8,9 @@ prepared=$1; targets=$2; out=$3; cpus=$4; emax=$5
 # is emax * number of proteins / number of windows.
 nprot=$(grep -c '^>' "$prepared/queries.fa")
 nwindow=$(grep -c '^>' "$prepared/windows.fa")
+# -F (frameshift alignment) is left off. bath-fs is the only bundled wrapper
+# that aligns across frameshifts.
 evalue=$(awk -v e="$emax" -v n="$nprot" -v t="$nwindow" 'BEGIN { printf "%g", e * n / t }')
-diamond blastx -p "$cpus" -e "$evalue" -F 15 --ultra-sensitive -k 0 --max-hsps 0 \
+diamond blastx -p "$cpus" -e "$evalue" --ultra-sensitive -k 0 --max-hsps 0 \
     -q "$prepared/windows.fa" -d "$prepared/queries" -o "$out/hits.tsv" \
     --outfmt 6 qseqid sseqid qstart qend evalue bitscore > "$out/search.log" 2>&1

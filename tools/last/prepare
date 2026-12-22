@@ -2,9 +2,8 @@
 # Family-pairwise search: the training sequences form the protein database.
 # lastdb -q appends a stop symbol to each protein and uses a 21-letter
 # alphabet, and -c keeps the soft-masked lowercase in the index. No codon
-# substitution model is trained here. last-train --codon never terminated on
-# the tiny benchmark (see search for the reasons), so search uses the
-# documented old-style frameshift alignment with the BLOSUM62 matrix.
+# substitution model is trained here (see search for the reason), so search
+# uses the BLOSUM62 matrix.
 set -euo pipefail
 queries_aa=$1; queries_dna=$2; targets=$3; out=$4; cpus=$5
 esl-reformat fasta "$queries_aa" > "$out/queries.fa"

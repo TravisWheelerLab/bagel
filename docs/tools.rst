@@ -79,7 +79,7 @@ tools compute E-values over a different search space. The comments in the two
 and a total target length of L letters:
 
 * DIAMOND blastx computes an E-value for one query against the whole protein
-  database. The wrapper's queries are 100-kb windows of the targets (see
+  database. The wrapper's queries are 10-kb windows of the targets (see
   below), so it passes ``-e`` as ``emax * P / W``, where W is the number of
   windows.
 * ``lastal -D`` takes the number of query letters per expected chance
@@ -160,11 +160,11 @@ are the arguments the workflow passes.
    * - ``diamond-blastx``
      - sequences
      - ``diamond makedb`` on the training sequences, then ``diamond blastx -e
-       <converted emax> -F 15 --ultra-sensitive -k 0 --max-hsps 0`` with the
-       DNA targets as queries, cut into overlapping 100-kb windows.
+       <converted emax> --ultra-sensitive -k 0 --max-hsps 0`` with the
+       DNA targets as queries, cut into overlapping 10-kb windows.
    * - ``last``
      - sequences
-     - ``lastdb -q -c`` on the training sequences, then ``lastal -pBL62 -F15
+     - ``lastdb -q -c`` on the training sequences, then ``lastal -pBL62 -F0
        -m100 -K1 -fTAB`` with ``-D`` set from ``emax``.
 
 Departures from default settings
@@ -180,22 +180,27 @@ These are the choices that the script comments explain.
   threads. Every job searches the whole target set, so the E-values are the
   same as from one job. The memory columns in :doc:`workflow` count all the
   jobs together.
-* ``last`` does not train a codon substitution model. ``last-train --codon``
-  did not terminate on a 10 Mb test benchmark, so the wrapper uses the documented old-style frameshift alignment (``-F15``)
-  with the BLOSUM62 matrix (``-pBL62``). ``-m100`` makes the search slower and
+* ``last`` aligns without frameshifts (``-F0``) and uses the BLOSUM62 matrix
+  (``-pBL62``). It does not train a codon substitution model: a model from
+  ``last-train --codon`` includes frameshift rates, and on transmark00 the
+  trained parameters found fewer positives than BLOSUM62 with ``-F15`` (61.9%
+  against 66.0% at one false positive per query). ``-m100`` makes the search slower and
   more sensitive than the default ``-m10``. ``-K1`` drops an alignment whose
   DNA range lies inside a higher-scoring alignment. ``lastdb -q`` appends a
   stop symbol to each protein, and ``-c`` keeps soft-masked lowercase in the
   index.
-* ``diamond-blastx`` uses ``-F 15 --ultra-sensitive -k 0``, as ``x-diamond``
-  does in BATH-paper, and adds ``--max-hsps 0``. Without that flag DIAMOND
-  reports one alignment per pair of target sequence and protein, and a target
-  sequence here holds many planted copies of a family.
-* ``diamond-blastx`` cuts each target into windows of 100,000 nucleotides that
-  overlap by 10,000, and gives DIAMOND one window per query. DIAMOND misses
-  alignments when a query is very long: on a benchmark with ten 100-Mb targets
-  it found 59% of the planted sequences at 1 false positive per query, and 71%
-  when it was given the same targets in 100-kb pieces. ``normalize`` converts
+* ``diamond-blastx`` uses ``--ultra-sensitive -k 0``, as ``x-diamond`` does in
+  BATH-paper, and adds ``--max-hsps 0``. Without that flag DIAMOND reports one
+  alignment per pair of target sequence and protein, and a target sequence
+  here holds many planted copies of a family. ``x-diamond`` also passes
+  ``-F 15`` to align across frameshifts, and this wrapper does not.
+* ``diamond-blastx`` cuts each target into windows of 10,000 nucleotides that
+  overlap by 5,000, and gives DIAMOND one window per query. DIAMOND misses
+  alignments when a query is long. On transmark00, which has ten 100-Mb
+  targets, it found 67.6% of the planted sequences at 1 false positive per
+  query when it was given the targets in 100-kb windows, and 71.5% in 10-kb
+  windows. With ``-F 15`` it found 58.9% on the whole targets and 71.3% in
+  100-kb windows. We have not tried windows shorter than 10 kb. ``normalize`` converts
   window coordinates back to target coordinates. A hit that lies in the
   overlap of two windows is reported twice, and the scorer drops the copy as
   redundant. The overlap must be longer than the longest planted sequence.
